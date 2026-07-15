@@ -9,37 +9,11 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
+  id        String   @id @default(cuid())
   email     String   @unique
-  password  String   // Disimpan dalam bentuk hash bcrypt
-  isActive  Boolean  @default(true)
-  
-  roleId    String
-  role      Role     @relation(fields: [roleId], references: [id])
-  
+  password  String   
+  name      String?
+  role      String   @default("ADMIN")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
-  @@map("users")
-}
-
-model Role {
-  id          String       @id @default(uuid())
-  name        String       @unique // Contoh: 'Super Admin', 'User'
-  slug        String       @unique // Contoh: 'super-admin', 'user'
-  
-  users       User[]
-  permissions Permission[] 
-
-  @@map("roles")
-}
-
-model Permission {
-  id        String   @id @default(uuid())
-  action    String   // Contoh: 'create', 'read', 'update', 'delete'
-  resource  String   // Contoh: 'users', 'roles', 'settings'
-  
-  roles     Role[]   
-
-  @@map("permissions")
 }
