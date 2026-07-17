@@ -1,6 +1,6 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import * as bcrypt from 'bcrypt';
+import * as bcrypt from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
@@ -11,10 +11,9 @@ export class AuthService {
   ) {}
 
   // 1. Validasi kredensial (Email & Password)
-  async validateUser(email: string, pass: string): Promise {
+  async validateUser(email: string, pass: string): Promise<any> {
     const user = await this.prisma.user.findUnique({
       where: { email },
-      include: { role: true }, // Tarik data Role sekalian untuk RBAC
     });
 
     if (user && (await bcrypt.compare(pass, user.password))) {
@@ -29,7 +28,7 @@ export class AuthService {
     const payload = { 
       email: user.email, 
       sub: user.id, 
-      role: user.role.slug 
+      role: user.role // PERBAIKAN: role adalah string, bukan object
     };
 
     // Access token untuk dikirim ke memory frontend
@@ -45,9 +44,9 @@ export class AuthService {
       user: {
         id: user.id,
         email: user.email,
-        role: user.role.name,
+        role: user.role, // PERBAIKAN: disesuaikan menjadi string
       },
-      accessToken,
+      access_token: accessToken, // PERBAIKAN: disamakan dengan tarikan Next.js
       refreshToken,
     };
   }

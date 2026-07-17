@@ -1,6 +1,6 @@
 import { Controller, Post, Body, UnauthorizedException, Res } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { Response } from 'express';
+import type { Response } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -30,7 +30,7 @@ export class AuthController {
     return {
       message: 'Login berhasil',
       user: tokens.user,
-      accessToken: tokens.accessToken,
+      access_token: tokens.access_token, // PERBAIKAN: mengirim format access_token
     };
   }
 }

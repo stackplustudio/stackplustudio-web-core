@@ -11,5 +11,6 @@
   },
   "devDependencies": {
     "turbo": "^2.x.x"
-  }
+  },
+  "packageManager": "pnpm@9.0.0"
 }

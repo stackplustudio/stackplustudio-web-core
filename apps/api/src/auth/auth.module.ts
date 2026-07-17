@@ -4,18 +4,18 @@ import { PassportModule } from '@nestjs/passport';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { PrismaModule } from '../prisma/prisma.module';
+import { JwtStrategy } from './jwt.strategy';
 
 @Module({
   imports: [
     PrismaModule,
     PassportModule,
     JwtModule.register({
-      // Dalam production, secret ini HARUS dari .env
-      secret: process.env.JWT_SECRET || 'super-secret-key-cahyodev', 
-      signOptions: { expiresIn: '15m' }, // Access Token umur pendek (15 menit)
+      secret: process.env.JWT_SECRET || 'secret-cahyodev',
+      signOptions: { expiresIn: '1h' }, // Access token mati dalam 1 jam
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService],
+  providers: [AuthService, JwtStrategy],
 })
 export class AuthModule {}
