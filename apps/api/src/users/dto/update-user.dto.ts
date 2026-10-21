@@ -1,5 +1,16 @@
-import { PartialType } from '@nestjs/mapped-types';
+import { PartialType, OmitType } from '@nestjs/mapped-types';
 import { CreateUserDto } from './create-user.dto';
 
-// Otomatis meng-copy isi CreateUserDto tapi sifatnya opsional (boleh dikosongkan saat update)
-export class UpdateUserDto extends PartialType(CreateUserDto) {}
+/**
+ * UpdateUserDto — same as CreateUserDto but all fields optional,
+ * EXCEPT `role` is omitted here for the self-update path.
+ * Admin updates (which can include role) use CreateUserDto directly.
+ */
+export class UpdateUserDto extends PartialType(
+  OmitType(CreateUserDto, ['role'] as const),
+) {}
+
+/**
+ * AdminUpdateUserDto — admins may also update the role field.
+ */
+export class AdminUpdateUserDto extends PartialType(CreateUserDto) {}
