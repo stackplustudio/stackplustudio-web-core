@@ -10,6 +10,11 @@
     "test": "turbo run test",
     "test:cov": "turbo run test:cov",
     "test:e2e": "turbo run test:e2e",
+    "perf:smoke": "k6 run perf/k6/scenarios/smoke.js",
+    "perf:load": "k6 run perf/k6/scenarios/load.js",
+    "perf:stress": "k6 run perf/k6/scenarios/stress.js",
+    "perf:spike": "k6 run perf/k6/scenarios/spike.js",
+    "perf:soak": "k6 run perf/k6/scenarios/soak.js",
     "db:generate": "turbo run db:generate",
     "db:push": "turbo run db:push"
   },
