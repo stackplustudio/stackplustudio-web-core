@@ -13,6 +13,7 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
@@ -83,9 +84,18 @@
     },
     "collectCoverageFrom": [
       "src/**/*.(t|j)s",
+      "!src/**/*.module.(t|j)s",
       "!src/**/*.dto.(t|j)s",
       "!src/main.(t|j)s"
     ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 70,
+        "functions": 70,
+        "lines": 70,
+        "statements": 70
+      }
+    },
     "coverageDirectory": "./coverage",
     "testEnvironment": "node"
   }

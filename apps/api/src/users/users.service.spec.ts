@@ -34,7 +34,7 @@ describe('UsersService (Unit Tests)', () => {
   describe('create', () => {
     it('should create user with hashed password and default role USER', async () => {
       prisma.user.findUnique.mockResolvedValue(null);
-      prisma.user.create.mockImplementation(({ data }) => Promise.resolve({ id: 'new-id', ...data }));
+      prisma.user.create.mockImplementation((args: any) => Promise.resolve({ id: 'new-id', ...args.data }));
 
       const result = await service.create({
         email: 'new@stackplus.studio',

@@ -1,34 +1,50 @@
-# Base image
-FROM node:18-alpine AS builder
+# =============================================================================
+# Stage 1: Build & Prune
+# =============================================================================
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-# Copy pnpm workspace config
+# Copy monorepo configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json ./apps/api/
-
-# Install pnpm
-RUN npm install -g pnpm
-
-# Install dependencies
-RUN pnpm install --frozen-lockfile
-
-# Copy source code
-COPY apps/api ./apps/api
 COPY packages ./packages
 
-# Generate Prisma Client & Build NestJS
-WORKDIR /app/apps/api
+# Install pnpm and dependencies
+RUN npm install -g pnpm@9.0.0
+RUN pnpm install --frozen-lockfile
+
+# Copy API source code
+COPY apps/api ./apps/api
+
+# Generate Prisma Client & Build API
+WORKDIR /app/packages/database
 RUN pnpm prisma generate
+
+WORKDIR /app/apps/api
 RUN pnpm build
 
-# Production image
-FROM node:18-alpine
+# =============================================================================
+# Stage 2: Production Runtime (Least Privilege & Hardened)
+# =============================================================================
+FROM node:20-alpine AS runner
 
 WORKDIR /app
-COPY --from=builder /app/apps/api/dist ./dist
-COPY --from=builder /app/apps/api/node_modules ./node_modules
-COPY --from=builder /app/apps/api/package.json ./
+
+ENV NODE_ENV=production
+ENV PORT=3001
+
+# Copy build artifacts and dependencies from builder
+COPY --from=builder --chown=node:node /app/apps/api/dist ./dist
+COPY --from=builder --chown=node:node /app/apps/api/node_modules ./node_modules
+COPY --from=builder --chown=node:node /app/apps/api/package.json ./
+
+# Security: Run as unprivileged node user
+USER node
+
+# Health check configuration (M-4 fix)
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:3001/health || exit 1
 
 EXPOSE 3001
 CMD ["node", "dist/main"]
