@@ -15,7 +15,7 @@ export const options = {
   iterations: 10,
   thresholds: {
     ...baseThresholds,
-    'http_req_duration{scenario:smoke}': ['p(95)<1500'], // loose: smoke cares about correctness
+    'http_req_duration{scenario:default}': ['p(95)<1500'], // loose: smoke cares about correctness
   },
 };
 
