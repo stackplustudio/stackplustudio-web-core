@@ -42,7 +42,9 @@ export class AppModule {}
 // ---------------------------------------------------------------------------
 // Startup env-var validation — throws immediately if required vars are missing
 // ---------------------------------------------------------------------------
-function validateConfig(config: Record<string, unknown>): Record<string, unknown> {
+function validateConfig(
+  config: Record<string, unknown>,
+): Record<string, unknown> {
   // During tests NODE_ENV === 'test', default fallbacks can be supplied if not set
   if (config.NODE_ENV === 'test') {
     return config;

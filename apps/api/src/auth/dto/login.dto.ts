@@ -8,4 +8,3 @@ export class LoginDto {
   @MinLength(6, { message: 'Password minimal 6 karakter' })
   password: string;
 }
-

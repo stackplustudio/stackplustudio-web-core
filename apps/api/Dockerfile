@@ -8,6 +8,7 @@ WORKDIR /app
 # Copy monorepo configuration
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
 COPY packages ./packages
 
 # Install pnpm and dependencies

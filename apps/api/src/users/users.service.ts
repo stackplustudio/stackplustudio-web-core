@@ -81,16 +81,17 @@ export class UsersService {
   async update(id: string, dto: UpdateUserDto) {
     await this.findOne(id); // throws NotFoundException if not found
 
-    const data: any = { ...dto };
-    if (dto.password) {
-      data.password = await bcrypt.hash(dto.password, 10);
-    } else {
-      delete data.password;
-    }
+    const hashedPassword = dto.password
+      ? await bcrypt.hash(dto.password, 10)
+      : undefined;
 
     return this.prisma.user.update({
       where: { id },
-      data,
+      data: {
+        ...(dto.name !== undefined && { name: dto.name }),
+        ...(dto.email !== undefined && { email: dto.email }),
+        ...(hashedPassword !== undefined && { password: hashedPassword }),
+      },
       select: USER_SELECT,
     });
   }
@@ -99,16 +100,18 @@ export class UsersService {
   async adminUpdate(id: string, dto: AdminUpdateUserDto) {
     await this.findOne(id); // throws NotFoundException if not found
 
-    const data: any = { ...dto };
-    if (dto.password) {
-      data.password = await bcrypt.hash(dto.password, 10);
-    } else {
-      delete data.password;
-    }
+    const hashedPassword = dto.password
+      ? await bcrypt.hash(dto.password, 10)
+      : undefined;
 
     return this.prisma.user.update({
       where: { id },
-      data,
+      data: {
+        ...(dto.name !== undefined && { name: dto.name }),
+        ...(dto.email !== undefined && { email: dto.email }),
+        ...(dto.role !== undefined && { role: dto.role }),
+        ...(hashedPassword !== undefined && { password: hashedPassword }),
+      },
       select: USER_SELECT,
     });
   }

@@ -74,7 +74,7 @@ jobs:
         run: pnpm test:cov
 
       - name: API E2E Tests (mocked DB)
-        run: pnpm test:e2e
+        run: pnpm --filter api test:e2e
 
       - name: Production Build
         run: pnpm build

@@ -33,4 +33,3 @@ describe('TestSafetyGuard', () => {
     expect(() => assertSafeTestDatabase(localUrl)).not.toThrow();
   });
 });
-

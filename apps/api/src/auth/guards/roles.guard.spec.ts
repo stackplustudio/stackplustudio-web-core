@@ -49,4 +49,3 @@ describe('RolesGuard (Authorization Regression Tests)', () => {
     expect(() => guard.canActivate(context)).toThrow(ForbiddenException);
   });
 });
-

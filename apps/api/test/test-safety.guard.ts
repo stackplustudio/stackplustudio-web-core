@@ -47,4 +47,3 @@ export function assertSafeTestDatabase(url?: string): void {
     );
   }
 }
-

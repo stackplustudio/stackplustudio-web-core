@@ -10,7 +10,7 @@ export class HealthController {
     let dbStatus = 'connected';
     try {
       await this.prisma.$queryRaw`SELECT 1`;
-    } catch (error) {
+    } catch {
       dbStatus = 'disconnected';
       throw new ServiceUnavailableException({
         status: 'error',
@@ -28,4 +28,3 @@ export class HealthController {
     };
   }
 }
-

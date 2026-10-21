@@ -17,6 +17,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { AuthUser } from '../auth/interfaces/auth-user.interface';
 
 // All endpoints in this controller require authentication
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -34,10 +35,7 @@ export class UsersController {
   // ── ADMIN-only: list all users (paginated) ────────────────────────────────
   @Roles('ADMIN')
   @Get()
-  findAll(
-    @Query('page') page = '1',
-    @Query('limit') limit = '20',
-  ) {
+  findAll(@Query('page') page = '1', @Query('limit') limit = '20') {
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
     const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 20));
     return this.usersService.findAll(pageNum, limitNum);
@@ -46,7 +44,7 @@ export class UsersController {
   // ── ADMIN or own record: get one user ─────────────────────────────────────
   // H-4 fix: USER can only read their own record; ADMIN can read any
   @Get(':id')
-  findOne(@Param('id') id: string, @CurrentUser() currentUser: any) {
+  findOne(@Param('id') id: string, @CurrentUser() currentUser: AuthUser) {
     this.assertSelfOrAdmin(id, currentUser);
     return this.usersService.findOne(id);
   }
@@ -54,10 +52,7 @@ export class UsersController {
   // ── ADMIN: full update (can change role) ──────────────────────────────────
   @Roles('ADMIN')
   @Patch(':id/admin')
-  adminUpdate(
-    @Param('id') id: string,
-    @Body() dto: AdminUpdateUserDto,
-  ) {
+  adminUpdate(@Param('id') id: string, @Body() dto: AdminUpdateUserDto) {
     return this.usersService.adminUpdate(id, dto);
   }
 
@@ -67,7 +62,7 @@ export class UsersController {
   update(
     @Param('id') id: string,
     @Body() dto: UpdateUserDto,
-    @CurrentUser() currentUser: any,
+    @CurrentUser() currentUser: AuthUser,
   ) {
     this.assertSelfOrAdmin(id, currentUser);
     return this.usersService.update(id, dto);
@@ -83,9 +78,11 @@ export class UsersController {
   // ---------------------------------------------------------------------------
   // Helper: enforce ADMIN or self access
   // ---------------------------------------------------------------------------
-  private assertSelfOrAdmin(targetId: string, currentUser: any): void {
+  private assertSelfOrAdmin(targetId: string, currentUser: AuthUser): void {
     if (currentUser.role === 'ADMIN') return;
     if (currentUser.id === targetId) return;
-    throw new ForbiddenException('Akses ditolak: kamu hanya dapat mengakses data milikmu sendiri');
+    throw new ForbiddenException(
+      'Akses ditolak: kamu hanya dapat mengakses data milikmu sendiri',
+    );
   }
 }

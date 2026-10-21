@@ -89,18 +89,14 @@ describe('API & Security Integration Tests (E2E)', () => {
     });
 
     it('should reject request with non-whitelisted fields (Mass Assignment C-3)', async () => {
-      const res = await request(app.getHttpServer())
-        .post('/auth/login')
-        .send({
-          email: 'user@stackplus.studio',
-          password: 'password123',
-          isAdmin: true, // Malicious non-whitelisted property
-        });
+      const res = await request(app.getHttpServer()).post('/auth/login').send({
+        email: 'user@stackplus.studio',
+        password: 'password123',
+        isAdmin: true, // Malicious non-whitelisted property
+      });
 
       expect(res.status).toBe(400);
-      expect(res.body.message).toContain(
-        'property isAdmin should not exist',
-      );
+      expect(res.body.message).toContain('property isAdmin should not exist');
     });
 
     it('should safely handle SQL Injection attack payloads without leaking database errors', async () => {
@@ -109,7 +105,7 @@ describe('API & Security Integration Tests (E2E)', () => {
       const sqliPayloads = [
         "' OR '1'='1",
         "admin' --",
-        "'; DROP TABLE \"User\"; --",
+        '\'; DROP TABLE "User"; --',
       ];
 
       for (const payload of sqliPayloads) {
@@ -137,12 +133,10 @@ describe('API & Security Integration Tests (E2E)', () => {
     });
 
     it('POST /users without token should return 401 Unauthorized', async () => {
-      const res = await request(app.getHttpServer())
-        .post('/users')
-        .send({
-          email: 'test@stackplus.studio',
-          password: 'password123',
-        });
+      const res = await request(app.getHttpServer()).post('/users').send({
+        email: 'test@stackplus.studio',
+        password: 'password123',
+      });
       expect(res.status).toBe(401);
     });
 
@@ -152,4 +146,3 @@ describe('API & Security Integration Tests (E2E)', () => {
     });
   });
 });
-

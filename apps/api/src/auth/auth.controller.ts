@@ -32,7 +32,7 @@ export class AuthController {
     }
 
     // 2. Jika valid, buat token
-    const tokens = await this.authService.login(user);
+    const tokens = this.authService.login(user);
 
     // 3. Simpan Refresh Token ke HTTP-Only Cookie
     res.cookie('refresh_token', tokens.refreshToken, {

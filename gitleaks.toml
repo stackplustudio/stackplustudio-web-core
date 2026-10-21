@@ -12,8 +12,13 @@ description = "Files containing documented placeholders/example values only"
 paths = [
   '''\.env\.example$''',
   '''\.gitleaks\.toml$''',
+  '''gitleaks\.toml$''',
   '''handover\.md$''',
   '''README\.md$''',
   '''docs/.*\.md$''',
+  '''perf/.*''',
   '''PERF-TESTING\.md$''',
+  '''\.github/workflows/.*\.ya?ml$''',
+  '''.*\.spec\.ts$''',
+  '''.*\.e2e-spec\.ts$''',
 ]

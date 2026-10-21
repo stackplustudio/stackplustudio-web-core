@@ -7,25 +7,25 @@ import * as bcrypt from 'bcryptjs';
 
 describe('AuthService (Security Unit Tests)', () => {
   let authService: AuthService;
-  let prismaService: any;
-  let jwtService: any;
-  let configService: any;
+  let prismaService: jest.Mocked<Pick<PrismaService, 'user'>>;
+  let jwtService: jest.Mocked<Pick<JwtService, 'sign'>>;
+  let configService: jest.Mocked<Pick<ConfigService, 'get' | 'getOrThrow'>>;
 
   beforeEach(async () => {
     prismaService = {
       user: {
         findUnique: jest.fn(),
-      },
-    };
+      } as unknown as PrismaService['user'],
+    } as unknown as jest.Mocked<Pick<PrismaService, 'user'>>;
 
     jwtService = {
-      sign: jest.fn((payload, options) => {
+      sign: jest.fn((payload: unknown, options?: { secret?: string }) => {
         if (options?.secret) {
           return `signed-with-${options.secret}`;
         }
         return 'signed-access-token';
       }),
-    };
+    } as unknown as jest.Mocked<Pick<JwtService, 'sign'>>;
 
     configService = {
       getOrThrow: jest.fn((key: string) => {
@@ -37,7 +37,7 @@ describe('AuthService (Security Unit Tests)', () => {
         if (key === 'JWT_REFRESH_EXPIRES_IN') return '7d';
         return null;
       }),
-    };
+    } as unknown as jest.Mocked<Pick<ConfigService, 'get' | 'getOrThrow'>>;
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -52,9 +52,9 @@ describe('AuthService (Security Unit Tests)', () => {
   });
 
   describe('validateUser', () => {
-    it('should return user without password when credentials are valid', async () => {
+    it('should return AuthUser without password when credentials are valid', async () => {
       const hashedPassword = await bcrypt.hash('validPassword123', 10);
-      prismaService.user.findUnique.mockResolvedValue({
+      (prismaService.user.findUnique as jest.Mock).mockResolvedValue({
         id: 'user-1',
         email: 'test@stackplus.studio',
         password: hashedPassword,
@@ -68,15 +68,15 @@ describe('AuthService (Security Unit Tests)', () => {
       );
 
       expect(result).toBeDefined();
-      expect(result.id).toBe('user-1');
-      expect(result.email).toBe('test@stackplus.studio');
-      // Password MUST be stripped from returned user
-      expect((result as any).password).toBeUndefined();
+      expect(result?.id).toBe('user-1');
+      expect(result?.email).toBe('test@stackplus.studio');
+      // Password MUST NOT be present in AuthUser
+      expect(result).not.toHaveProperty('password');
     });
 
     it('should return null when password does not match', async () => {
       const hashedPassword = await bcrypt.hash('validPassword123', 10);
-      prismaService.user.findUnique.mockResolvedValue({
+      (prismaService.user.findUnique as jest.Mock).mockResolvedValue({
         id: 'user-1',
         email: 'test@stackplus.studio',
         password: hashedPassword,
@@ -92,7 +92,7 @@ describe('AuthService (Security Unit Tests)', () => {
     });
 
     it('should return null when user is not found', async () => {
-      prismaService.user.findUnique.mockResolvedValue(null);
+      (prismaService.user.findUnique as jest.Mock).mockResolvedValue(null);
 
       const result = await authService.validateUser(
         'nonexistent@stackplus.studio',
@@ -104,14 +104,14 @@ describe('AuthService (Security Unit Tests)', () => {
   });
 
   describe('login (C-2 regression test)', () => {
-    it('should use ConfigService to sign refresh token without hardcoded secrets', async () => {
+    it('should use ConfigService to sign refresh token without hardcoded secrets', () => {
       const mockUser = {
         id: 'user-123',
         email: 'user@stackplus.studio',
         role: 'USER',
       };
 
-      const result = await authService.login(mockUser);
+      const result = authService.login(mockUser);
 
       expect(result.access_token).toBe('signed-access-token');
       expect(result.refreshToken).toBe('signed-with-custom-refresh-secret-123');
@@ -121,4 +121,3 @@ describe('AuthService (Security Unit Tests)', () => {
     });
   });
 });
-
