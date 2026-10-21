@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service';
@@ -8,6 +9,7 @@ export class AuthService {
   constructor(
     private prisma: PrismaService,
     private jwtService: JwtService,
+    private config: ConfigService,
   ) {}
 
   // 1. Validasi kredensial (Email & Password)
@@ -25,28 +27,29 @@ export class AuthService {
 
   // 2. Generate Tokens (Access & Refresh)
   async login(user: any) {
-    const payload = { 
-      email: user.email, 
-      sub: user.id, 
-      role: user.role // PERBAIKAN: role adalah string, bukan object
+    const payload = {
+      email: user.email,
+      sub: user.id,
+      role: user.role,
     };
 
-    // Access token untuk dikirim ke memory frontend
+    // Access token — short-lived, sent in response body for memory storage
     const accessToken = this.jwtService.sign(payload);
-    
-    // Refresh token untuk disimpan di HTTP-Only Cookie (umur 7 hari)
+
+    // Refresh token — long-lived, stored in HTTP-Only Cookie
+    // C-2 fix: no hardcoded fallback; JWT_REFRESH_SECRET validated at startup
     const refreshToken = this.jwtService.sign(payload, {
-      secret: process.env.JWT_REFRESH_SECRET || 'refresh-secret-cahyodev',
-      expiresIn: '7d',
+      secret: this.config.getOrThrow<string>('JWT_REFRESH_SECRET'),
+      expiresIn: (this.config.get<string>('JWT_REFRESH_EXPIRES_IN') ?? '7d') as any,
     });
 
     return {
       user: {
         id: user.id,
         email: user.email,
-        role: user.role, // PERBAIKAN: disesuaikan menjadi string
+        role: user.role,
       },
-      access_token: accessToken, // PERBAIKAN: disamakan dengan tarikan Next.js
+      access_token: accessToken,
       refreshToken,
     };
   }
