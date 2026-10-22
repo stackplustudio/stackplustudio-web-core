@@ -296,3 +296,4 @@ flowchart TD
 - **Frontend (`apps/web`):** Deploy langsung ke Vercel dengan Root Directory diatur ke `apps/web` atau di root dengan framework preset Next.js.
 - **Backend (`apps/api`):** Deploy via Dockerfile yang sudah di-hardening (menjalankan aplikasi sebagai non-root user `node` dan dilengkapi probe `HEALTHCHECK`).
 - **Database:** PostgreSQL terkelola (Supabase / Neon) dengan koneksi SSL aktif.
+
