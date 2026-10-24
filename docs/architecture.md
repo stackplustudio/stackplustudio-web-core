@@ -65,7 +65,7 @@ stackplus-core/
 │       │   │   └── layout.tsx  # Root layout & font setup
 │       │   ├── components/     # UI design system & components
 │       │   ├── lib/            # Axios instance dengan cookie interceptor
-│       │   └── proxy.ts        # Route protection proxy/middleware
+│       │   ├── proxy.ts        # Proteksi route dashboard (Next.js 16)
 │       └── e2e/                # Playwright E2E smoke tests
 │
 ├── packages/
@@ -111,9 +111,10 @@ Aplikasi web dibangun menggunakan **Next.js 16** dengan **App Router** dan Tailw
    - Menggunakan instance Axios tunggal yang otomatis membaca `NEXT_PUBLIC_API_URL`.
    - Mengaktifkan `withCredentials: true` sehingga cookie HTTP-Only (refresh token) dan token autentikasi terkirim otomatis pada setiap request ke API.
    - Melarang keras penggunaan `fetch()` bawaan browser secara langsung agar header dan error-handling tetap seragam.
-2. **Proteksi Rute (`proxy.ts` / Middleware):**
-   - Menjaga rute dashboard agar hanya dapat diakses oleh user yang memiliki session aktif.
-   - Mengarahkan user yang belum login kembali ke halaman login.
+2. **Proteksi Rute (`proxy.ts`):**
+   - Homepage `/` bersifat publik dan menampilkan ringkasan arsitektur Core Engine.
+   - Proxy hanya memeriksa cookie pada `/dashboard/:path*`; request tanpa token diarahkan ke homepage publik.
+   - Otorisasi backend tetap wajib dilakukan melalui `JwtAuthGuard`; pemeriksaan keberadaan cookie di proxy bukan verifikasi JWT.
 3. **Route Groups Berdasarkan Entitas/Role:**
    - Halaman dashboard dipisahkan secara modular, misalnya `app/dashboard/users/` atau `app/(dashboard)/admin/...`.
 4. **UI Feedback:**
@@ -296,4 +297,3 @@ flowchart TD
 - **Frontend (`apps/web`):** Deploy langsung ke Vercel dengan Root Directory diatur ke `apps/web` atau di root dengan framework preset Next.js.
 - **Backend (`apps/api`):** Deploy via Dockerfile yang sudah di-hardening (menjalankan aplikasi sebagai non-root user `node` dan dilengkapi probe `HEALTHCHECK`).
 - **Database:** PostgreSQL terkelola (Supabase / Neon) dengan koneksi SSL aktif.
-

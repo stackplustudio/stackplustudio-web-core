@@ -27,7 +27,7 @@ Dokumen ini adalah protokol serah-terima pengerjaan proyek (handover) bagi AI De
 2. **Jangan melakukan coding sebelum memahami design tokens.**
 3. Pahami seluruh guideline UI/UX yang tersedia:
    * **Color Tokens**: `primary` (`#0053F1`), `background` (`#FCFBF6`), `surface`, `ink`, dsb.
-   * **Typography**: Plus Jakarta Sans, tracking rapat, hierarchy heading.
+   * **Typography**: Inter dari `next/font/google`, tracking rapat, hierarchy heading.
    * **Components**: Button pill, input styling, card hover.
    * **Layout**: Whitespace lega, mobile-first, tanpa horizontal overflow.
 4. Identifikasi kebutuhan UI yang diperlukan untuk project: Page, Layout, Component, Navigation, Form, Interaction, dan State UI.

@@ -4,7 +4,7 @@ Boilerplate Fullstack Web Development kelas *Enterprise* dan *Production-Ready* 
 
 Dibangun dengan arsitektur **Monorepo (Turborepo)** yang memisahkan:
 
-* **Frontend**: **Next.js 16** (App Router, Tailwind CSS, Axios Interceptors, React Hot Toast)
+* **Frontend**: **Next.js 16** (App Router, Tailwind CSS v4, Axios Interceptors, React Hot Toast)
 * **Backend**: **NestJS 11** (Modular Architecture, Helmet, Rate Limiter Throttler, RolesGuard RBAC, IDOR Protection)
 * **Database**: **PostgreSQL** (Supabase / Neon / Docker Local) via **Prisma ORM v5**
 * **Testing & QA**: **Jest** (Unit & Coverage > 70%), **Supertest** (API E2E & SQLi Injection Prevention), **Playwright** (Web Smoke Tests), dan **k6** (Load & Performance Testing)
@@ -22,7 +22,8 @@ Maincore dilengkapi rangkaian dokumentasi operasional dan teknis yang berada di 
 | Dokumen | Deskripsi |
 |---|---|
 | 🏛️ [**`docs/architecture.md`**](./docs/architecture.md) | **Arsitektur Sistem Menyeluruh**: Diagram topologi, aliran data, lapisan keamanan, auth flow, dan skema deployment. |
-| 🎨 [**`docs/ui.md`**](./docs/ui.md) | **UI Design System**: Single source of truth untuk token warna, tipografi Plus Jakarta Sans, tombol pill, dan aturan UI. |
+| 🚀 [**`docs/deployment.md`**](./docs/deployment.md) | **Panduan Deployment**: Vercel, Railway, Neon, dan lima opsi backup per platform. |
+| 🎨 [**`docs/ui.md`**](./docs/ui.md) | **UI Design System**: Token warna, tipografi Inter, tombol pill, dan aturan UI. |
 | 📋 [**`docs/newproject.md`**](./docs/newproject.md) | **SOP Memulai Proyek Baru**: Panduan langkah demi langkah inisiasi proyek klien dari template Core System. |
 | 🤝 [**`docs/handover.md`**](./docs/handover.md) | **Protokol Serah-Terima (Handover)**: Prosedur handover requirement, PRD parsing, dan rules of engagement engineer. |
 | 🧪 [**`docs/testing-runbook.md`**](./docs/testing-runbook.md) | **Buku Panduan Testing**: Panduan eksekusi Unit Test, Coverage, E2E Security, dan safety guard database. |
@@ -46,7 +47,7 @@ Maincore dilengkapi rangkaian dokumentasi operasional dan teknis yang berada di 
 | Teknologi | Fungsi |
 |---|---|
 | **Next.js 16** | Framework frontend React dengan App Router |
-| **Tailwind CSS** | Styling berbasis utility class sesuai token [`docs/ui.md`](./docs/ui.md) |
+| **Tailwind CSS v4** | Styling berbasis utility class CSS-first sesuai token [`docs/ui.md`](./docs/ui.md) |
 | **Axios** | HTTP client terpusat dengan automatic Bearer cookie injection |
 | **React Hot Toast** | Notifikasi umpan balik aksi pengguna (tanpa `alert()`) |
 | **Playwright** | Browser end-to-end testing untuk frontend |
