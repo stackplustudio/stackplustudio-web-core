@@ -31,3 +31,6 @@ coverage
 *.pem
 *.tsbuildinfo
 next-env.d.ts
+
+# skill
+/.freebuff
