@@ -1,5 +1,7 @@
 # 🚀 Stack Plus Studio - Core Engine V1.0 (Fullstack Monorepo)
 
+> **Status Core Engine**: Production Ready · **Terakhir Diperbarui**: 16 November 2026
+
 Boilerplate Fullstack Web Development kelas *Enterprise* dan *Production-Ready* yang dirancang khusus untuk mempercepat inisiasi proyek klien di **Stack Plus Studio**.
 
 Dibangun dengan arsitektur **Monorepo (Turborepo)** yang memisahkan:
@@ -22,11 +24,15 @@ Maincore dilengkapi rangkaian dokumentasi operasional dan teknis yang berada di 
 | Dokumen | Deskripsi |
 |---|---|
 | 🏛️ [**`docs/architecture.md`**](./docs/architecture.md) | **Arsitektur Sistem Menyeluruh**: Diagram topologi, aliran data, lapisan keamanan, auth flow, dan skema deployment. |
-| 🚀 [**`docs/deployment.md`**](./docs/deployment.md) | **Panduan Deployment**: Vercel, Railway, Neon, dan lima opsi backup per platform. |
-| 🎨 [**`docs/ui.md`**](./docs/ui.md) | **UI Design System**: Token warna, tipografi Inter, tombol pill, dan aturan UI. |
+| 🛡️ [**`docs/security-rules.md`**](./docs/security-rules.md) | **Aturan & Standar Keamanan**: 7 lapisan keamanan, RBAC, proteksi IDOR, rate limiter, dan checklist backend/frontend. |
+| 💻 [**`docs/coding-standards.md`**](./docs/coding-standards.md) | **Standar Koding Developer**: Konvensi penamaan, struktur modul NestJS, DTO, dan pola komponen React/Axios. |
+| 🗄️ [**`docs/database-standards.md`**](./docs/database-standards.md) | **Standar Database & Prisma**: Skema PostgreSQL, cuid(), migrasi SQL, seeding akun, dan isolasi test database. |
+| 📋 [**`docs/prd-template.md`**](./docs/prd-template.md) | **Template PRD Terisi**: Format PRD terisi contoh nyata (Given-When-Then & RBAC) siap pakai untuk proyek baru. |
 | 📋 [**`docs/newproject.md`**](./docs/newproject.md) | **SOP Memulai Proyek Baru**: Panduan langkah demi langkah inisiasi proyek klien dari template Core System. |
-| 🤝 [**`docs/handover.md`**](./docs/handover.md) | **Protokol Serah-Terima (Handover)**: Prosedur handover requirement, PRD parsing, dan rules of engagement engineer. |
-| 🧪 [**`docs/testing-runbook.md`**](./docs/testing-runbook.md) | **Buku Panduan Testing**: Panduan eksekusi Unit Test, Coverage, E2E Security, dan safety guard database. |
+| 🚀 [**`docs/deployment.md`**](./docs/deployment.md) | **Panduan Deployment**: Vercel (web), Railway (API), Neon/Supabase (PostgreSQL), dan konfigurasi variabel lingkungan. |
+| 🎨 [**`docs/ui.md`**](./docs/ui.md) | **UI Design System**: Token warna, tipografi Inter, tombol pill, dan aturan UI. |
+| 🤝 [**`docs/handover.md`**](./docs/handover.md) | **Protokol Serah-Terima (Handover)**: Prosedur cepat 5 menit onboarding dan rules of engagement junior developer. |
+| 🧪 [**`docs/testing-runbook.md`**](./docs/testing-runbook.md) | **Buku Panduan Testing**: Panduan eksekusi Unit Test, Coverage (>70%), E2E Security, dan safety guard database. |
 | ⚡ [**`docs/perf-testing.md`**](./docs/perf-testing.md) | **Metodologi Performance Testing**: Panduan pengujian beban menggunakan k6 (smoke, load, stress, spike, soak). |
 | 🛡️ [**`docs/security-scanning.md`**](./docs/security-scanning.md) | **Security Scanning**: Panduan audit secret detection (Gitleaks) dan vulnerability scan (Trivy). |
 | 🔄 [**`docs/ci-cd.md`**](./docs/ci-cd.md) | **Pipeline CI/CD**: Rincian alur otomatisasi GitHub Actions (`ci.yml` dan `security.yml`). |
@@ -231,9 +237,9 @@ pnpm db:push
 pnpm --filter @cahyodev/database prisma db seed
 ```
 
-Akun default hasil seeding:
-* **Super Admin**: `stackplustudio@gmail.com` / `stackplustudio06` (Role: `ADMIN`)
-* **User Reguler**: `budicahyono@gmail.com` / `stackplustudio3` (Role: `USER`)
+Akun default hasil seeding (sesuai `packages/database/prisma/seed.ts`):
+* **Admin Default**: `admin@stackplus.studio` / `password123` (Nama: `Budi Cahyono`, Role: `ADMIN`)
+*(Password telah di-hash otomatis menggunakan bcrypt salt rounds 10)*
 
 ### 5. Jalankan Development Server
 ```bash
