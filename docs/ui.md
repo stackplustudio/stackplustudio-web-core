@@ -1,7 +1,7 @@
 # STACKPLUS STUDIO — UI SYSTEM V3
 
-> **Versi:** 3.0 · **Terakhir Diperbarui**: 16 November 2026  
-> **Cakupan:** Website marketing, dashboard, POS, HRIS, ERP, LMS, CRM, analytics, SaaS, dan aplikasi internal StackPlus Studio.  
+> **Versi:** 3.0 · **Terakhir Diperbarui**: 16 November 2026
+> **Cakupan:** Website marketing, dashboard, POS, HRIS, ERP, LMS, CRM, analytics, SaaS, dan aplikasi internal StackPlus Studio.
 > **Pengguna dokumen:** AI Agent, UI/UX Designer, Developer (Senior & Junior).
 
 > **Prinsip utama:** One Studio. One Design Language. Different Product Experiences.
@@ -55,21 +55,21 @@ Desain yang menarik tetapi sulit digunakan dianggap gagal.
 
 ## 1.2 Kekuatan aturan
 
-| Kekuatan | Arti | Berlaku untuk |
-|---|---|---|
-| **WAJIB** | Tidak diubah tanpa alasan teknis atau keputusan desain | Brand token, skala spacing, radius, type scale, tinggi kontrol, z-index, durasi motion, breakpoint, state, accessibility, microcopy state (loading/empty/error) |
-| **KONTEKSTUAL** | Dipilih sesuai jenis halaman dan produk | Lebar container, density, model navigasi, ukuran sidebar, density tabel, motion marketing |
-| **BEBAS** | AI/Developer menentukan komposisi terbaik | Komposisi halaman, jumlah kolom, treatment visual marketing, ilustrasi, visualisasi data |
+| Kekuatan              | Arti                                                   | Berlaku untuk                                                                                                                                                   |
+| --------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **WAJIB**       | Tidak diubah tanpa alasan teknis atau keputusan desain | Brand token, skala spacing, radius, type scale, tinggi kontrol, z-index, durasi motion, breakpoint, state, accessibility, microcopy state (loading/empty/error) |
+| **KONTEKSTUAL** | Dipilih sesuai jenis halaman dan produk                | Lebar container, density, model navigasi, ukuran sidebar, density tabel, motion marketing                                                                       |
+| **BEBAS**       | AI/Developer menentukan komposisi terbaik              | Komposisi halaman, jumlah kolom, treatment visual marketing, ilustrasi, visualisasi data                                                                        |
 
 **Aturan deviasi:** nilai WAJIB boleh dilanggar hanya jika bertabrakan dengan prioritas yang lebih tinggi (1.1). Catat alasannya di komentar kode atau deskripsi PR, lalu usulkan perubahan dokumen ini.
 
 ## 1.3 Status nilai
 
-| Status | Arti |
-|---|---|
-| **Baseline** | Tercatat dari UI sebelumnya (warna brand, stack, status utility). Verifikasi terhadap repository sebelum dipakai sebagai keputusan final. |
+| Status               | Arti                                                                                                                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Baseline**   | Tercatat dari UI sebelumnya (warna brand, stack, status utility). Verifikasi terhadap repository sebelum dipakai sebagai keputusan final.                |
 | **Standar V3** | Ditetapkan di dokumen ini. **Belum tentu sudah ada di codebase.** Implementasikan token atau komponen pendukung lebih dulu sebelum menggunakannya. |
-| **(baru)** | Token yang tidak ada di baseline dan ditambahkan oleh V3. |
+| **(baru)**     | Token yang tidak ada di baseline dan ditambahkan oleh V3.                                                                                                |
 
 Jangan mengklaim token, utility, atau komponen tersedia sebelum memeriksa kode aktual. Jika dokumen dan kode berbeda, jangan menebak: identifikasi perbedaannya, tentukan nilai yang benar, lalu sinkronkan keduanya.
 
@@ -100,15 +100,15 @@ Modern, clean, professional, warm, confident, approachable, functional. Karakter
 
 ## 2.4 Marketing UI dan Product UI
 
-| Aspek | Marketing UI | Product UI |
-|---|---|---|
-| Tujuan | Menjelaskan nilai, mendorong ketertarikan | Membantu pengguna menyelesaikan pekerjaan |
-| Density | Spacious | Compact sampai comfortable |
-| Layout | Editorial, storytelling, showcase | Task-oriented, data-oriented |
-| Visual | Ekspresif | Terukur dan fungsional |
-| Motion | Boleh untuk storytelling | Singkat, informatif, tidak mengganggu |
-| Komponen dominan | Hero, section, showcase, CTA | Navigation, form, table, filter, dialog |
-| Prioritas | Brand, pesan, conversion | Efisiensi, kejelasan, akurasi |
+| Aspek            | Marketing UI                              | Product UI                                |
+| ---------------- | ----------------------------------------- | ----------------------------------------- |
+| Tujuan           | Menjelaskan nilai, mendorong ketertarikan | Membantu pengguna menyelesaikan pekerjaan |
+| Density          | Spacious                                  | Compact sampai comfortable                |
+| Layout           | Editorial, storytelling, showcase         | Task-oriented, data-oriented              |
+| Visual           | Ekspresif                                 | Terukur dan fungsional                    |
+| Motion           | Boleh untuk storytelling                  | Singkat, informatif, tidak mengganggu     |
+| Komponen dominan | Hero, section, showcase, CTA              | Navigation, form, table, filter, dialog   |
+| Prioritas        | Brand, pesan, conversion                  | Efisiensi, kejelasan, akurasi             |
 
 Jangan menerapkan pola landing page ke dashboard atau aplikasi operasional.
 
@@ -116,14 +116,14 @@ Jangan menerapkan pola landing page ke dashboard atau aplikasi operasional.
 
 Setiap produk boleh memiliki karakter antarmuka sendiri sesuai pengguna, frekuensi pakai, kompleksitas workflow, volume data, dan perangkat utama.
 
-| Produk | Karakter UI |
-|---|---|
-| POS | Cepat, jelas, touch-friendly, fokus pada transaksi |
-| HRIS | Terstruktur, mudah dipindai, fokus data karyawan dan workflow |
-| ERP | Padat, konsisten, kuat pada navigasi dan data |
-| LMS | Progres mudah dipahami, konten mudah ditemukan |
-| Analytics | Data-first, filter dan perbandingan mudah |
-| Marketing | Ekspresif, editorial, conversion-oriented |
+| Produk    | Karakter UI                                                   |
+| --------- | ------------------------------------------------------------- |
+| POS       | Cepat, jelas, touch-friendly, fokus pada transaksi            |
+| HRIS      | Terstruktur, mudah dipindai, fokus data karyawan dan workflow |
+| ERP       | Padat, konsisten, kuat pada navigasi dan data                 |
+| LMS       | Progres mudah dipahami, konten mudah ditemukan                |
+| Analytics | Data-first, filter dan perbandingan mudah                     |
+| Marketing | Ekspresif, editorial, conversion-oriented                     |
 
 **Harus konsisten di semua produk:** brand color dan pemetaan semantic color, font, token (spacing, radius, border, shadow, motion), ukuran komponen, perilaku state, accessibility, kualitas typography dan hierarchy.
 
@@ -145,18 +145,18 @@ Sebelum memilih layout, tentukan: tujuan halaman, pengguna utama, tugas utama, i
 
 ## 3.2 Memilih layout
 
-| Jenis halaman | Pola yang disarankan |
-|---|---|
-| Landing page | Editorial, hero split, showcase |
-| Dashboard | Sidebar + main content |
-| POS | Transaction-focused |
-| HRIS | Navigation + data workspace |
-| ERP | Modular workspace |
-| LMS | Learning dashboard |
-| Detail data | Structured detail |
-| Form | Single-column atau grouped |
-| Authentication | Focused, satu tugas |
-| Analytics | Filter + KPI + chart |
+| Jenis halaman  | Pola yang disarankan            |
+| -------------- | ------------------------------- |
+| Landing page   | Editorial, hero split, showcase |
+| Dashboard      | Sidebar + main content          |
+| POS            | Transaction-focused             |
+| HRIS           | Navigation + data workspace     |
+| ERP            | Modular workspace               |
+| LMS            | Learning dashboard              |
+| Detail data    | Structured detail               |
+| Form           | Single-column atau grouped      |
+| Authentication | Focused, satu tugas             |
+| Analytics      | Filter + KPI + chart            |
 
 Pola di atas adalah pilihan, bukan template wajib. Aturan tambahan:
 
@@ -170,17 +170,17 @@ Pola di atas adalah pilihan, bukan template wajib. Aturan tambahan:
 
 ## 3.3 Memilih komponen berdasarkan fungsi
 
-| Kebutuhan | Komponen |
-|---|---|
-| Informasi ringkas | Text, statistic, badge, list |
-| Kumpulan item sejenis | List atau table |
-| Data yang dibandingkan | Table atau chart |
-| Input sederhana | Form field |
-| Pilihan dari banyak opsi | Select atau combobox |
-| Konfirmasi tindakan penting | Dialog |
-| Detail tambahan dalam konteks halaman | Popover atau drawer |
-| Feedback singkat | Toast |
-| Feedback yang harus tetap terlihat | Inline alert |
+| Kebutuhan                             | Komponen                     |
+| ------------------------------------- | ---------------------------- |
+| Informasi ringkas                     | Text, statistic, badge, list |
+| Kumpulan item sejenis                 | List atau table              |
+| Data yang dibandingkan                | Table atau chart             |
+| Input sederhana                       | Form field                   |
+| Pilihan dari banyak opsi              | Select atau combobox         |
+| Konfirmasi tindakan penting           | Dialog                       |
+| Detail tambahan dalam konteks halaman | Popover atau drawer          |
+| Feedback singkat                      | Toast                        |
+| Feedback yang harus tetap terlihat    | Inline alert                 |
 
 ## 3.4 Card
 
@@ -217,37 +217,37 @@ Hindari card jika cukup heading dan separator, jika card bersarang membingungkan
 
 Kelipatan 4px. Angka `space-N` sama dengan utilitas Tailwind `N` (misal `p-4` = 16px). Skala ini hanya untuk padding, margin, dan gap; dimensi kontrol (checkbox 18px, switch, dll.) memakai token sizing di 4.11.
 
-| Token | Nilai | Penggunaan |
-|---|---:|---|
-| `space-0` | 0 | Reset |
-| `space-1` | 4px | Gap ikon-teks kecil |
-| `space-1.5` | 6px | Label ke input, padding vertikal tooltip |
-| `space-2` | 8px | Gap internal komponen |
-| `space-3` | 12px | Compact spacing |
-| `space-4` | 16px | Default |
-| `space-5` | 20px | Medium |
-| `space-6` | 24px | Padding komponen |
-| `space-8` | 32px | Section grouping |
-| `space-10` | 40px | Grouping besar |
-| `space-12` | 48px | Section spacing |
-| `space-16` | 64px | Section besar |
-| `space-20` | 80px | Marketing |
-| `space-24` | 96px | Marketing besar |
+| Token         | Nilai | Penggunaan                               |
+| ------------- | ----: | ---------------------------------------- |
+| `space-0`   |     0 | Reset                                    |
+| `space-1`   |   4px | Gap ikon-teks kecil                      |
+| `space-1.5` |   6px | Label ke input, padding vertikal tooltip |
+| `space-2`   |   8px | Gap internal komponen                    |
+| `space-3`   |  12px | Compact spacing                          |
+| `space-4`   |  16px | Default                                  |
+| `space-5`   |  20px | Medium                                   |
+| `space-6`   |  24px | Padding komponen                         |
+| `space-8`   |  32px | Section grouping                         |
+| `space-10`  |  40px | Grouping besar                           |
+| `space-12`  |  48px | Section spacing                          |
+| `space-16`  |  64px | Section besar                            |
+| `space-20`  |  80px | Marketing                                |
+| `space-24`  |  96px | Marketing besar                          |
 
 Jangan memakai angka di luar skala (13px, 19px, 27px). Jarak antar kelompok informasi harus lebih besar daripada jarak antar elemen dalam satu kelompok.
 
 ## 4.3 Radius
 
-| Token | Nilai | Penggunaan |
-|---|---:|---|
-| `radius-none` | 0 | Square layout |
-| `radius-sm` | 4px | Elemen kecil |
-| `radius-md` | 8px | Input, select, tooltip, dropdown, popover |
-| `radius-lg` | 12px | Button, toast, card kecil |
-| `radius-xl` | 16px | Card standar, dialog |
-| `radius-2xl` | 24px | Card besar |
-| `radius-3xl` | 32px | Container marketing |
-| `radius-full` | 9999px | Badge pill, avatar, kontrol bulat |
+| Token           |  Nilai | Penggunaan                                |
+| --------------- | -----: | ----------------------------------------- |
+| `radius-none` |      0 | Square layout                             |
+| `radius-sm`   |    4px | Elemen kecil                              |
+| `radius-md`   |    8px | Input, select, tooltip, dropdown, popover |
+| `radius-lg`   |   12px | Button, toast, card kecil                 |
+| `radius-xl`   |   16px | Card standar, dialog                      |
+| `radius-2xl`  |   24px | Card besar                                |
+| `radius-3xl`  |   32px | Container marketing                       |
+| `radius-full` | 9999px | Badge pill, avatar, kontrol bulat         |
 
 Radius mengikuti tingkat komponen. Jangan mencampur banyak radius dalam satu kelompok komponen.
 
@@ -257,19 +257,19 @@ Radius mengikuti tingkat komponen. Jangan mencampur banyak radius dalam satu kel
 
 Font: Inter. Nilai di bawah cocok dengan default Tailwind kecuali `text-compact` (baru) dan line-height `text-5xl`/`text-6xl`.
 
-| Token | Ukuran / line-height | Weight |
-|---|---|---|
-| `text-xs` | 12 / 16px | 400–500 |
-| `text-compact` (baru) | 13 / 18px | 400–500 |
-| `text-sm` | 14 / 20px | 400–500 |
-| `text-base` | 16 / 24px | 400 |
-| `text-lg` | 18 / 28px | 400–600 |
-| `text-xl` | 20 / 28px | 500–600 |
-| `text-2xl` | 24 / 32px | 600 |
-| `text-3xl` | 30 / 36px | 600–700 |
-| `text-4xl` | 36 / 40px | 600–700 |
-| `text-5xl` | 48 / 52px | 600–700 |
-| `text-6xl` | 60 / 64px | 600–700 |
+| Token                   | Ukuran / line-height | Weight   |
+| ----------------------- | -------------------- | -------- |
+| `text-xs`             | 12 / 16px            | 400–500 |
+| `text-compact` (baru) | 13 / 18px            | 400–500 |
+| `text-sm`             | 14 / 20px            | 400–500 |
+| `text-base`           | 16 / 24px            | 400      |
+| `text-lg`             | 18 / 28px            | 400–600 |
+| `text-xl`             | 20 / 28px            | 500–600 |
+| `text-2xl`            | 24 / 32px            | 600      |
+| `text-3xl`            | 30 / 36px            | 600–700 |
+| `text-4xl`            | 36 / 40px            | 600–700 |
+| `text-5xl`            | 48 / 52px            | 600–700 |
+| `text-6xl`            | 60 / 64px            | 600–700 |
 
 Penggunaan peran tipografi ada di 6.3.
 
@@ -277,104 +277,104 @@ Penggunaan peran tipografi ada di 6.3.
 
 Sama dengan default Tailwind. Gunakan mobile-first.
 
-| Token | Lebar | Target |
-|---|---:|---|
-| `sm` | 640px | Mobile landscape / tablet kecil |
-| `md` | 768px | Tablet |
-| `lg` | 1024px | Laptop |
-| `xl` | 1280px | Desktop |
-| `2xl` | 1536px | Wide desktop |
+| Token   |  Lebar | Target                          |
+| ------- | -----: | ------------------------------- |
+| `sm`  |  640px | Mobile landscape / tablet kecil |
+| `md`  |  768px | Tablet                          |
+| `lg`  | 1024px | Laptop                          |
+| `xl`  | 1280px | Desktop                         |
+| `2xl` | 1536px | Wide desktop                    |
 
 Pakai breakpoint saat konten membutuhkan perubahan layout, bukan semata karena ukuran perangkat tertentu.
 
 ## 4.6 Container (KONTEKSTUAL)
 
-| Container | Max width | Untuk |
-|---|---:|---|
-| Narrow | 640px | Form, authentication |
-| Reading | 768px | Artikel, teks panjang |
-| Standard | 1024px | Halaman konten |
-| Wide | 1280px | Dashboard, tabel, marketing |
-| Extra wide | 1440px | Marketing, workspace lebar |
-| Fluid | 100% | Canvas, kalender, data grid |
+| Container  | Max width | Untuk                       |
+| ---------- | --------: | --------------------------- |
+| Narrow     |     640px | Form, authentication        |
+| Reading    |     768px | Artikel, teks panjang       |
+| Standard   |    1024px | Halaman konten              |
+| Wide       |    1280px | Dashboard, tabel, marketing |
+| Extra wide |    1440px | Marketing, workspace lebar  |
+| Fluid      |      100% | Canvas, kalender, data grid |
 
 Jangan menjadikan satu lebar container sebagai standar untuk semua halaman.
 
 ## 4.7 Border dan focus
 
-| Elemen | Standar |
-|---|---|
-| Border default, divider | 1px `brand-line` |
+| Elemen                                                     | Standar                                                             |
+| ---------------------------------------------------------- | ------------------------------------------------------------------- |
+| Border default, divider                                    | 1px `brand-line`                                                  |
 | Border kontrol interaktif (input, select, checkbox, radio) | 1px `brand-line-strong` (baru), agar batas kontrol terlihat jelas |
-| Border semantik | 1px warna semantik |
-| Focus ring | 2px `brand-primary`, offset 2px |
+| Border semantik                                            | 1px warna semantik                                                  |
+| Focus ring                                                 | 2px `brand-primary`, offset 2px                                   |
 
 Jangan memakai border tebal sebagai dekorasi default.
 
 ## 4.8 Shadow
 
-| Token | Spesifikasi | Penggunaan |
-|---|---|---|
-| `shadow-none` | none | Default flat |
-| `shadow-sm` | 0 1px 2px rgb(0 0 0 / .05) | Elevasi kecil |
-| `shadow-md` | 0 4px 8px rgb(0 0 0 / .08) | Dropdown, popover |
-| `shadow-lg` | 0 10px 24px rgb(0 0 0 / .10) | Modal, floating panel |
+| Token           | Spesifikasi                  | Penggunaan            |
+| --------------- | ---------------------------- | --------------------- |
+| `shadow-none` | none                         | Default flat          |
+| `shadow-sm`   | 0 1px 2px rgb(0 0 0 / .05)   | Elevasi kecil         |
+| `shadow-md`   | 0 4px 8px rgb(0 0 0 / .08)   | Dropdown, popover     |
+| `shadow-lg`   | 0 10px 24px rgb(0 0 0 / .10) | Modal, floating panel |
 
 Shadow tidak boleh menjadi satu-satunya pembeda elemen dan background; pakai border.
 
 ## 4.9 Z-index
 
-| Layer | Nilai |
-|---|---:|
-| Base | 0 |
-| Sticky element | 10 |
-| Dropdown | 20 |
-| Sticky navigation | 30 |
-| Overlay | 40 |
-| Modal | 50 |
-| Popover di atas modal | 60 |
-| Toast | 70 |
-| Critical system overlay | 80 |
+| Layer                   | Nilai |
+| ----------------------- | ----: |
+| Base                    |     0 |
+| Sticky element          |    10 |
+| Dropdown                |    20 |
+| Sticky navigation       |    30 |
+| Overlay                 |    40 |
+| Modal                   |    50 |
+| Popover di atas modal   |    60 |
+| Toast                   |    70 |
+| Critical system overlay |    80 |
 
 Jangan memakai z-index arbitrer.
 
 ## 4.10 Motion token
 
-| Token | Nilai | Penggunaan |
-|---|---:|---|
-| `duration-fast` | 100ms | Pressed/active |
-| `duration-base` | 150ms | Hover, focus, dropdown |
-| `duration-slow` | 200ms | Modal, drawer, page transition |
-| `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default semua transisi |
+| Token             |                          Nilai | Penggunaan                     |
+| ----------------- | -----------------------------: | ------------------------------ |
+| `duration-fast` |                          100ms | Pressed/active                 |
+| `duration-base` |                          150ms | Hover, focus, dropdown         |
+| `duration-slow` |                          200ms | Modal, drawer, page transition |
+| `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default semua transisi         |
 
 Spesifikasi motion marketing ada di 15.2.
 
 ## 4.11 Sizing kontrol
 
-| Komponen | Small | Medium (default) | Large |
-|---|---:|---:|---:|
-| Button | 36px | 40px | 44px |
-| Input, select | 36px | 40px | 44px |
-| Icon button | 36×36 | 40×40 | 44×44 |
-| Checkbox, radio | 16px | 18px | 20px |
-| Switch (track) | 32×18 | 36×20 | 40×22 |
+| Komponen        |  Small | Medium (default) |  Large |
+| --------------- | -----: | ---------------: | -----: |
+| Button          |   36px |             40px |   44px |
+| Input, select   |   36px |             40px |   44px |
+| Icon button     | 36×36 |           40×40 | 44×44 |
+| Checkbox, radio |   16px |             18px |   20px |
+| Switch (track)  | 32×18 |           36×20 | 40×22 |
 
-| Konteks ikon | Ukuran |
-|---|---:|
-| Inline teks, button, kontrol kecil | 16px |
-| Kontrol standar, item navigasi | 20px |
-| Icon container | 20–24px |
-| Empty state | 40–48px |
-| Ilustrasi ikon besar | 48–64px |
+| Konteks ikon                       |   Ukuran |
+| ---------------------------------- | -------: |
+| Inline teks, button, kontrol kecil |     16px |
+| Kontrol standar, item navigasi     |     20px |
+| Icon container                     | 20–24px |
+| Empty state                        | 40–48px |
+| Ilustrasi ikon besar               | 48–64px |
 
-| Konteks | Gap |
-|---|---:|
-| Ikon + label | 8px |
-| Label + input | 6px |
-| Input + helper/error | 4px |
-| Field group | 16px |
-| Form section | 24px |
-| Padding card | 16–24px |
+| Konteks               |      Gap |
+| --------------------- | -------: |
+| Ikon + label          |      8px |
+| Label + input         |      6px |
+| Input + helper/error  |      4px |
+| Field group           |     16px |
+| Form section          |     24px |
+| Padding card          | 16–24px |
 | Jarak section halaman | 24–48px |
 
 Target sentuh: gunakan area interaksi minimal 44×44px di mobile bila memungkinkan, walaupun ikon visualnya lebih kecil. Angka 44px adalah standar internal StackPlus, bukan syarat minimum WCAG AA.
@@ -385,16 +385,16 @@ Target sentuh: gunakan area interaksi minimal 44×44px di mobile bila memungkink
 
 ## 5.1 Brand palette (Baseline)
 
-| Token | Nilai | Fungsi |
-|---|---|---|
-| `brand-primary` | `#0053F1` | CTA, link, active state, focus ring |
-| `brand-primary-dark` | `#003CB3` | Hover dan pressed pada elemen primary |
-| `brand-background` | `#FCFBF6` | Background halaman |
-| `brand-surface` | `#FDFBF7` | Card, panel, dialog |
-| `brand-surface-alt` | `#F6F3EC` | Surface sekunder / muted, hover ringan |
-| `brand-line` | `#EAE5D9` | Border dan divider dekoratif |
-| `brand-ink` | `#423E3A` | Teks body |
-| `brand-ink-dark` | `#2A2724` | Teks utama, heading |
+| Token                  | Nilai       | Fungsi                                 |
+| ---------------------- | ----------- | -------------------------------------- |
+| `brand-primary`      | `#0053F1` | CTA, link, active state, focus ring    |
+| `brand-primary-dark` | `#003CB3` | Hover dan pressed pada elemen primary  |
+| `brand-background`   | `#FCFBF6` | Background halaman                     |
+| `brand-surface`      | `#FDFBF7` | Card, panel, dialog                    |
+| `brand-surface-alt`  | `#F6F3EC` | Surface sekunder / muted, hover ringan |
+| `brand-line`         | `#EAE5D9` | Border dan divider dekoratif           |
+| `brand-ink`          | `#423E3A` | Teks body                              |
+| `brand-ink-dark`     | `#2A2724` | Teks utama, heading                    |
 
 Verifikasi terhadap `globals.css` sebelum mengubah atau memakainya sebagai acuan migrasi.
 
@@ -402,12 +402,12 @@ Verifikasi terhadap `globals.css` sebelum mengubah atau memakainya sebagai acuan
 
 Dibutuhkan agar semua state memiliki token. Nilai di bawah adalah perkiraan awal; **verifikasi kontras dengan alat** sebelum dikunci.
 
-| Token | Nilai | Fungsi |
-|---|---|---|
-| `brand-primary-soft` | `#EEF3FE` | Background item terpilih / aktif |
-| `brand-ink-muted` | `#6B665F` | Teks sekunder, helper, placeholder (min. 4.5:1 terhadap background) |
-| `brand-line-strong` | `#8F897E` | Border kontrol interaktif (min. 3:1) |
-| `overlay` | `rgb(42 39 36 / 0.5)` | Latar gelap dialog dan drawer |
+| Token                  | Nilai                   | Fungsi                                                              |
+| ---------------------- | ----------------------- | ------------------------------------------------------------------- |
+| `brand-primary-soft` | `#EEF3FE`             | Background item terpilih / aktif                                    |
+| `brand-ink-muted`    | `#6B665F`             | Teks sekunder, helper, placeholder (min. 4.5:1 terhadap background) |
+| `brand-line-strong`  | `#8F897E`             | Border kontrol interaktif (min. 3:1)                                |
+| `overlay`            | `rgb(42 39 36 / 0.5)` | Latar gelap dialog dan drawer                                       |
 
 Aturan state: hover tombol primary memakai `brand-primary-dark`; hover item netral memakai `brand-surface-alt`; disabled memakai opacity 50% dengan teks tetap terbaca dan alasan yang jelas; selected memakai `brand-primary-soft` ditambah indikator non-warna.
 
@@ -415,29 +415,30 @@ Aturan state: hover tombol primary memakai `brand-primary-dark`; hover item netr
 
 ## 5.3 Semantic colors (Standar V3)
 
-| Semantic | Foreground / solid | Soft background | Penggunaan |
-|---|---|---|---|
-| `success` | `#15803D` | `#F0FDF4` | Berhasil, selesai, status aktif |
-| `warning` | `#B45309` | `#FFFBEB` | Perlu perhatian, stok menipis, menunggu tindakan |
-| `danger` | `#DC2626` (solid, ikon, border) · `#B91C1C` (teks di atas soft bg, hover solid) | `#FEF2F2` | Gagal, validasi, tindakan destruktif |
-| `info` | `#0369A1` | `#F0F9FF` | Informasi netral, petunjuk |
+| Semantic    | Foreground / solid                                                                   | Soft background | Penggunaan                                       |
+| ----------- | ------------------------------------------------------------------------------------ | --------------- | ------------------------------------------------ |
+| `success` | `#15803D`                                                                          | `#F0FDF4`     | Berhasil, selesai, status aktif                  |
+| `warning` | `#B45309`                                                                          | `#FFFBEB`     | Perlu perhatian, stok menipis, menunggu tindakan |
+| `danger`  | `#DC2626` (solid, ikon, border) · `#B91C1C` (teks di atas soft bg, hover solid) | `#FEF2F2`     | Gagal, validasi, tindakan destruktif             |
+| `info`    | `#0369A1`                                                                          | `#F0F9FF`     | Informasi netral, petunjuk                       |
 
 `#DC2626` di atas `#FEF2F2` mendekati batas kontras 4.5:1, karena itu teks di atas soft background memakai `#B91C1C`. Tombol destructive memakai `danger` solid dengan teks putih.
 
 Aturan:
+
 - Warna semantik hanya untuk status dan feedback, bukan dekorasi.
 - Selalu sertakan teks, ikon, atau bentuk pendukung; jangan mengandalkan warna saja.
 - Jangan memakai warna brand untuk menggantikan semantic color.
 
 ## 5.4 Hierarki surface
 
-| Level | Token | Catatan |
-|---|---|---|
-| Page background | `brand-background` | |
-| Surface (card, panel) | `brand-surface` + border `brand-line` | |
-| Surface muted | `brand-surface-alt` | Area sekunder, header tabel |
-| Surface elevated | `brand-surface` + `shadow-md/lg` | Dialog, dropdown |
-| Interactive | `brand-surface-alt` (hover), `brand-primary-soft` (selected) | |
+| Level                 | Token                                                            | Catatan                     |
+| --------------------- | ---------------------------------------------------------------- | --------------------------- |
+| Page background       | `brand-background`                                             |                             |
+| Surface (card, panel) | `brand-surface` + border `brand-line`                        |                             |
+| Surface muted         | `brand-surface-alt`                                            | Area sekunder, header tabel |
+| Surface elevated      | `brand-surface` + `shadow-md/lg`                             | Dialog, dropdown            |
+| Interactive           | `brand-surface-alt` (hover), `brand-primary-soft` (selected) |                             |
 
 Tidak semua level harus berbeda warna. Cukup bedakan untuk memperjelas konteks.
 
@@ -459,13 +460,13 @@ Dark mode baru boleh dianggap tersedia jika: semua semantic token memiliki pasan
 
 Urutan seri, maksimal 5 seri ditambah satu netral. Verifikasi kontras terhadap surface.
 
-| Seri | Nilai |
-|---|---|
-| 1 | `#0053F1` |
-| 2 | `#7C3AED` |
-| 3 | `#0E7490` |
-| 4 | `#BE185D` |
-| 5 | `#475569` |
+| Seri             | Nilai       |
+| ---------------- | ----------- |
+| 1                | `#0053F1` |
+| 2                | `#7C3AED` |
+| 3                | `#0E7490` |
+| 4                | `#BE185D` |
+| 5                | `#475569` |
 | Lainnya / netral | `#9A948A` |
 
 - Pemetaan warna ke kategori harus sama di seluruh halaman.
@@ -490,18 +491,18 @@ Urutan seri, maksimal 5 seri ditambah satu netral. Verifikasi kontras terhadap s
 
 ## 6.3 Peran tipografi
 
-| Peran | Product UI | Marketing | Weight |
-|---|---|---|---|
-| Display / hero | n/a | `text-5xl`–`text-6xl` desktop; `text-3xl`–`text-4xl` mobile | 700 |
-| Page title | `text-2xl`–`text-3xl` | `text-3xl`–`text-4xl` | 600–700 |
-| Section title | `text-xl`–`text-2xl` | `text-3xl` | 600–700 |
-| Subsection | `text-base`–`text-lg` | `text-lg`–`text-xl` | 600 |
-| Body | `text-sm` | `text-base` | 400 |
-| Supporting text | `text-sm` | `text-base` | 400 |
-| Label form | `text-sm` | `text-sm` | 500 |
-| Helper, error, caption, metadata | `text-xs` | `text-xs`–`text-compact` | 400–500 |
-| Isi tabel | `text-sm` (default/comfortable), `text-compact` (compact) | n/a | 400 |
-| Angka KPI | 24–32px (`text-2xl`–`text-3xl`) | sesuai konteks | 600–700 |
+| Peran                            | Product UI                                                    | Marketing                                                             | Weight   |
+| -------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------- | -------- |
+| Display / hero                   | n/a                                                           | `text-5xl`–`text-6xl` desktop; `text-3xl`–`text-4xl` mobile | 700      |
+| Page title                       | `text-2xl`–`text-3xl`                                    | `text-3xl`–`text-4xl`                                            | 600–700 |
+| Section title                    | `text-xl`–`text-2xl`                                     | `text-3xl`                                                          | 600–700 |
+| Subsection                       | `text-base`–`text-lg`                                    | `text-lg`–`text-xl`                                              | 600      |
+| Body                             | `text-sm`                                                   | `text-base`                                                         | 400      |
+| Supporting text                  | `text-sm`                                                   | `text-base`                                                         | 400      |
+| Label form                       | `text-sm`                                                   | `text-sm`                                                           | 500      |
+| Helper, error, caption, metadata | `text-xs`                                                   | `text-xs`–`text-compact`                                         | 400–500 |
+| Isi tabel                        | `text-sm` (default/comfortable), `text-compact` (compact) | n/a                                                                   | 400      |
+| Angka KPI                        | 24–32px (`text-2xl`–`text-3xl`)                         | sesuai konteks                                                        | 600–700 |
 
 ## 6.4 Aturan
 
@@ -529,11 +530,11 @@ Ekspresi marketing StackPlus, bukan aturan universal.
 
 ## 7.1 Density (KONTEKSTUAL)
 
-| Density | Penggunaan | Whitespace |
-|---|---|---|
-| Compact | POS, ERP, tabel, admin operasional | Efisien |
-| Comfortable | HRIS, CRM, dashboard, form, workspace | Seimbang |
-| Spacious | Marketing, onboarding, editorial | Lega |
+| Density     | Penggunaan                            | Whitespace |
+| ----------- | ------------------------------------- | ---------- |
+| Compact     | POS, ERP, tabel, admin operasional    | Efisien    |
+| Comfortable | HRIS, CRM, dashboard, form, workspace | Seimbang   |
+| Spacious    | Marketing, onboarding, editorial      | Lega       |
 
 Konsisten dalam satu konteks halaman; jangan mencampur kontrol compact dan spacious tanpa alasan. POS memakai density compact untuk informasi, tetapi kontrol sentuh tetap ukuran large (44px). Jangan memakai whitespace berlebihan pada aplikasi padat data, dan jangan memadatkan konten hingga sulit dipindai.
 
@@ -549,25 +550,25 @@ Konsisten dalam satu konteks halaman; jangan mencampur kontrol compact dan spaci
 
 ## 7.3 Dashboard baseline (KONTEKSTUAL)
 
-| Elemen | Ukuran |
-|---|---:|
-| Sidebar desktop | 240px |
-| Sidebar compact | 72px |
-| Header | 64px |
-| Padding konten desktop | 24px |
-| Padding konten tablet | 20px |
-| Padding konten mobile | 16px |
+| Elemen                 | Ukuran |
+| ---------------------- | -----: |
+| Sidebar desktop        |  240px |
+| Sidebar compact        |   72px |
+| Header                 |   64px |
+| Padding konten desktop |   24px |
+| Padding konten tablet  |   20px |
+| Padding konten mobile  |   16px |
 
 Struktur umum: navigasi utama, header/topbar, page title, filter dan aksi, konten utama, panel kontekstual opsional. Tidak semua dashboard butuh semua bagian, dan sidebar tidak wajib di semua produk. Dashboard tidak wajib memiliki KPI card.
 
 ## 7.4 Grid
 
-| Layout | Kolom |
-|---|---:|
-| Mobile | 1 |
-| Tablet | 2 |
-| Desktop | 3–4 |
-| Wide dashboard | 4–6 |
+| Layout         | Kolom |
+| -------------- | ----: |
+| Mobile         |     1 |
+| Tablet         |     2 |
+| Desktop        |  3–4 |
+| Wide dashboard |  4–6 |
 
 Jumlah kolom ditentukan oleh lebar minimum konten, bukan sekadar breakpoint. Jangan memaksakan tiga kolom jika satu atau dua kolom lebih mudah dipahami. Grid asimetris boleh jika hierarchy membutuhkannya.
 
@@ -603,33 +604,34 @@ Komponen di bab ini sudah dispesifikasikan. Komponen yang belum (split button, b
 
 ## 8.2 Button
 
-| Ukuran | Tinggi | Padding X | Font | Spinner |
-|---|---:|---:|---|---:|
-| Small | 36px | 12px | `text-compact` 13px | 14px |
-| Medium | 40px | 16px | `text-sm` 14px | 16px |
-| Large | 44px | 20px | `text-base` 16px | 18px |
+| Ukuran | Tinggi | Padding X | Font                  | Spinner |
+| ------ | -----: | --------: | --------------------- | ------: |
+| Small  |   36px |      12px | `text-compact` 13px |    14px |
+| Medium |   40px |      16px | `text-sm` 14px      |    16px |
+| Large  |   44px |      20px | `text-base` 16px    |    18px |
 
 Radius `radius-lg`. Gap ikon dan label 8px.
 
-| Variant | Penggunaan |
-|---|---|
-| Primary | Aksi utama |
-| Secondary | Aksi sekunder |
-| Outline | Aksi alternatif |
-| Ghost | Aksi ringan |
-| Destructive | Aksi berbahaya (`danger`) |
-| Link | Navigasi atau aksi berbentuk teks |
+| Variant     | Penggunaan                        |
+| ----------- | --------------------------------- |
+| Primary     | Aksi utama                        |
+| Secondary   | Aksi sekunder                     |
+| Outline     | Aksi alternatif                   |
+| Ghost       | Aksi ringan                       |
+| Destructive | Aksi berbahaya (`danger`)       |
+| Link        | Navigasi atau aksi berbentuk teks |
 
-| State | Perilaku |
-|---|---|
-| Default | Normal |
-| Hover | Background atau border berubah (primary → `brand-primary-dark`) |
-| Active | Visual pressed |
-| Focus | Ring 2px, offset 2px |
-| Disabled | Tidak dapat diklik, opacity 50%, teks tetap terbaca |
-| Loading | Spinner + label proses |
+| State    | Perilaku                                                           |
+| -------- | ------------------------------------------------------------------ |
+| Default  | Normal                                                             |
+| Hover    | Background atau border berubah (primary → `brand-primary-dark`) |
+| Active   | Visual pressed                                                     |
+| Focus    | Ring 2px, offset 2px                                               |
+| Disabled | Tidak dapat diklik, opacity 50%, teks tetap terbaca                |
+| Loading  | Spinner + label proses                                             |
 
 Loading button:
+
 - Spinner di depan teks, gap 8px; ukuran tombol tidak berubah.
 - Tombol dinonaktifkan selama proses; gunakan `aria-busy="true"`.
 - Label berubah menjadi bentuk progresif: `Simpan` → `Menyimpan...`, `Kirim` → `Mengirim...`, `Unggah` → `Mengunggah...`, `Perbarui` → `Memperbarui...`, umum → `Memproses...`.
@@ -643,12 +645,12 @@ Icon button: 36/40/44px sesuai ukuran; wajib punya accessible name atau tooltip 
 
 **Label dan helper**
 
-| Elemen | Spesifikasi |
-|---|---|
-| Label | 14px, weight 500, spesifik |
-| Helper dan error | 12px / 16px |
-| Label ke input | 6px |
-| Input ke helper | 4px |
+| Elemen           | Spesifikasi                |
+| ---------------- | -------------------------- |
+| Label            | 14px, weight 500, spesifik |
+| Helper dan error | 12px / 16px                |
+| Label ke input   | 6px                        |
+| Input ke helper  | 4px                        |
 
 Placeholder bukan pengganti label; placeholder memberi contoh. Tandai field required atau optional secara konsisten.
 
@@ -686,12 +688,12 @@ Placeholder bukan pengganti label; placeholder memberi contoh. Tandai field requ
 
 **Dialog**
 
-| Variant | Max width |
-|---|---:|
-| Small | 400px |
-| Medium | 520px |
-| Large | 720px |
-| Extra large | 900px |
+| Variant     | Max width |
+| ----------- | --------: |
+| Small       |     400px |
+| Medium      |     520px |
+| Large       |     720px |
+| Extra large |     900px |
 
 Padding desktop 24px; title 20px / weight 600; body 14–16px; jarak header ke body 16px; body ke footer 24px; gap aksi footer 8px; overlay `overlay`; `shadow-lg`; radius 16px. Mobile: lebar `calc(100% - 32px)` atau bottom sheet; konten panjang dapat di-scroll; fokus tetap di dalam dialog.
 
@@ -707,19 +709,19 @@ Aturan overlay: dialog untuk keputusan yang butuh fokus; drawer untuk detail ata
 
 **Toast** (React Hot Toast, Baseline)
 
-| Properti | Standar |
-|---|---|
-| Posisi | Desktop: kanan atas. Mobile: atas, lebar `calc(100% - 32px)`, margin 16px |
-| Max width | 400px |
-| Padding | 12–16px |
-| Ikon | 20px, gap ke teks 12px |
+| Properti  | Standar                                                                     |
+| --------- | --------------------------------------------------------------------------- |
+| Posisi    | Desktop: kanan atas. Mobile: atas, lebar `calc(100% - 32px)`, margin 16px |
+| Max width | 400px                                                                       |
+| Padding   | 12–16px                                                                    |
+| Ikon      | 20px, gap ke teks 12px                                                      |
 
-| Tipe | Durasi |
-|---|---:|
-| Success | 3000ms |
-| Info | 4000ms |
-| Warning | 5000ms |
-| Error | 6000ms |
+| Tipe       |         Durasi |
+| ---------- | -------------: |
+| Success    |         3000ms |
+| Info       |         4000ms |
+| Warning    |         5000ms |
+| Error      |         6000ms |
 | Persistent | Dismiss manual |
 
 Toast tidak menutup kontrol penting, mendukung dismiss, dan bukan satu-satunya sumber informasi error kritis.
@@ -728,25 +730,25 @@ Toast tidak menutup kontrol penting, mendukung dismiss, dan bukan satu-satunya s
 
 **Skeleton** — meniru bentuk konten sebenarnya.
 
-| Konten | Skeleton |
-|---|---|
-| Text | Bar setinggi line-height |
-| Avatar | Lingkaran sesuai ukuran |
-| Gambar | Rasio sama dengan gambar |
-| KPI | Placeholder angka + label |
-| Tabel | Header + baris sesuai struktur |
-| Dashboard | Per widget |
+| Konten    | Skeleton                       |
+| --------- | ------------------------------ |
+| Text      | Bar setinggi line-height       |
+| Avatar    | Lingkaran sesuai ukuran        |
+| Gambar    | Rasio sama dengan gambar       |
+| KPI       | Placeholder angka + label      |
+| Tabel     | Header + baris sesuai struktur |
+| Dashboard | Per widget                     |
 
 Radius mengikuti komponen asli. Animasi `animate-pulse` hanya jika sesuai, dan tidak dipakai bersamaan dengan spinner untuk konten yang sama. Jangan menampilkan skeleton setelah data tersedia.
 
 **Loading indicator**
 
-| Konteks | Ukuran | Copy |
-|---|---:|---|
+| Konteks                       |         Ukuran | Copy                                                  |
+| ----------------------------- | -------------: | ----------------------------------------------------- |
 | Button small / medium / large | 14 / 16 / 18px | `Memproses...` / `Menyimpan...` / `Mengirim...` |
-| Inline | 20px | `Memuat data...` |
-| Halaman | 32px | `Memuat halaman...` |
-| Full-screen | 32px | Sesuai proses |
+| Inline                        |           20px | `Memuat data...`                                    |
+| Halaman                       |           32px | `Memuat halaman...`                                 |
+| Full-screen                   |           32px | Sesuai proses                                         |
 
 Aturan memilih: spinner untuk proses singkat tanpa struktur konten yang perlu dipertahankan; skeleton untuk konten yang sedang dimuat; progress untuk proses terukur; full-screen hanya jika seluruh halaman benar-benar tidak dapat dipakai. Jangan mengganti seluruh halaman dengan spinner untuk request kecil.
 
@@ -809,13 +811,13 @@ Pola: sidebar, top navigation, tab, breadcrumb, contextual navigation. Pilih ber
 
 **Sidebar (KONTEKSTUAL)**
 
-| Elemen | Ukuran |
-|---|---:|
+| Elemen                     |       Ukuran |
+| -------------------------- | -----------: |
 | Lebar expanded / collapsed | 240px / 72px |
-| Tinggi item | 40px |
-| Ikon | 20px |
-| Padding X | 12px |
-| Gap item | 8px |
+| Tinggi item                |         40px |
+| Ikon                       |         20px |
+| Padding X                  |         12px |
+| Gap item                   |          8px |
 
 Kelompokkan menurut area kerja; bedakan active, hover, focus, disabled; state collapsed tetap dapat dipahami (tooltip untuk ikon). Mobile: berubah menjadi drawer (lebar 280px, maks 85% viewport) atau compact; mudah dibuka dan ditutup.
 
@@ -835,18 +837,18 @@ Responsive bukan sekadar mengecilkan desktop: susunan, prioritas, dan cara inter
 
 ## 11.1 Perilaku
 
-| Elemen | Desktop | Mobile |
-|---|---|---|
-| Sidebar | Expanded | Drawer atau compact |
-| Navigation | Horizontal | Menu |
-| Grid | Multi-kolom | Satu kolom |
-| Tabel | Tabel penuh | Strategi tabel mobile (11.3) |
-| Modal | Di tengah | Lebar penuh atau sheet |
-| Form | Single / grouped | Satu kolom |
-| Button group | Inline | Stack jika perlu |
-| Filter | Inline | Collapsible |
-| Typography | Sesuai peran | Hero 30–36px; sesuaikan dengan ruang |
-| Gambar | Rasio sesuai konteks | Crop dan rasio yang tepat |
+| Elemen       | Desktop              | Mobile                                |
+| ------------ | -------------------- | ------------------------------------- |
+| Sidebar      | Expanded             | Drawer atau compact                   |
+| Navigation   | Horizontal           | Menu                                  |
+| Grid         | Multi-kolom          | Satu kolom                            |
+| Tabel        | Tabel penuh          | Strategi tabel mobile (11.3)          |
+| Modal        | Di tengah            | Lebar penuh atau sheet                |
+| Form         | Single / grouped     | Satu kolom                            |
+| Button group | Inline               | Stack jika perlu                      |
+| Filter       | Inline               | Collapsible                           |
+| Typography   | Sesuai peran         | Hero 30–36px; sesuaikan dengan ruang |
+| Gambar       | Rasio sesuai konteks | Crop dan rasio yang tepat             |
 
 ## 11.2 Persyaratan mobile
 
@@ -872,29 +874,29 @@ Jangan sekadar mengecilkan semua kolom. Pilih salah satu:
 
 ## 12.1 State
 
-| State | Definisi |
-|---|---|
-| Default | Normal |
-| Hover | Pointer di atas elemen |
-| Focus | Menerima fokus keyboard |
-| Active | Sedang ditekan |
-| Selected | Dipilih |
-| Disabled | Tidak tersedia |
-| Loading | Proses berlangsung |
-| Success | Berhasil |
-| Error | Gagal |
-| Empty | Tidak ada data |
+| State     | Definisi                          |
+| --------- | --------------------------------- |
+| Default   | Normal                            |
+| Hover     | Pointer di atas elemen            |
+| Focus     | Menerima fokus keyboard           |
+| Active    | Sedang ditekan                    |
+| Selected  | Dipilih                           |
+| Disabled  | Tidak tersedia                    |
+| Loading   | Proses berlangsung                |
+| Success   | Berhasil                          |
+| Error     | Gagal                             |
+| Empty     | Tidak ada data                    |
 | Read-only | Dapat dilihat, tidak dapat diubah |
 
 Tidak semua komponen butuh semua state; tentukan dari interaksi aktual.
 
 ## 12.2 Transisi
 
-| Interaksi | Durasi |
-|---|---:|
-| Hover, focus, dropdown | 150ms |
-| Button active | 100ms |
-| Modal, drawer, page transition | 200ms |
+| Interaksi                      | Durasi |
+| ------------------------------ | -----: |
+| Hover, focus, dropdown         |  150ms |
+| Button active                  |  100ms |
+| Modal, drawer, page transition |  200ms |
 
 Easing `ease-standard`. Hormati `prefers-reduced-motion` (15.3).
 
@@ -927,11 +929,11 @@ Setiap aksi penting menjawab: apakah aksi diterima, apakah sedang berjalan, apak
 - Cegah double submission (tombol dinonaktifkan saat submitting).
 - Tampilkan peringatan jika pengguna meninggalkan form dengan perubahan yang belum disimpan.
 
-| Elemen | Standar |
-|---|---:|
-| Field gap | 16px |
-| Section gap | 24px |
-| Input | 40px |
+| Elemen      | Standar |
+| ----------- | ------: |
+| Field gap   |    16px |
+| Section gap |    24px |
+| Input       |    40px |
 
 State form: pristine, focused, filled, invalid, disabled, read-only, submitting, submitted, unsaved changes.
 
@@ -942,25 +944,26 @@ State form: pristine, focused, filled, invalid, disabled, read-only, submitting,
 - Setelah submit gagal, fokuskan field error pertama.
 - Jangan menghapus input pengguna ketika validasi gagal.
 
-| Kondisi | Copy |
-|---|---|
-| Required | `Field ini wajib diisi.` (atau sebut nama field: `Nama wajib diisi.`) |
-| Email tidak valid | `Masukkan alamat email yang valid.` |
-| Password pendek | `Password minimal 8 karakter.` |
-| Angka tidak valid | `Masukkan angka yang valid.` |
-| Error server | `Data gagal disimpan. Silakan coba lagi.` |
+| Kondisi           | Copy                                                                      |
+| ----------------- | ------------------------------------------------------------------------- |
+| Required          | `Field ini wajib diisi.` (atau sebut nama field: `Nama wajib diisi.`) |
+| Email tidak valid | `Masukkan alamat email yang valid.`                                     |
+| Password pendek   | `Password minimal 8 karakter.`                                          |
+| Angka tidak valid | `Masukkan angka yang valid.`                                            |
+| Error server      | `Data gagal disimpan. Silakan coba lagi.`                               |
 
 ## 13.3 Tabel
 
-| Density | Tinggi baris | Padding X sel |
-|---|---:|---:|
-| Compact | 40px | 12px |
-| Default | 48px | 16px |
-| Comfortable | 56px | 20px |
+| Density     | Tinggi baris | Padding X sel |
+| ----------- | -----------: | ------------: |
+| Compact     |         40px |          12px |
+| Default     |         48px |          16px |
+| Comfortable |         56px |          20px |
 
 Header: tinggi 44px, 12–13px, weight 600, background `brand-surface-alt`. Isi: 13px (compact) atau 14px, weight 400.
 
 Aturan:
+
 - Angka rata kanan dengan `tabular-nums`; teks rata kiri.
 - Format tanggal dan angka konsisten (13.6).
 - Status memakai badge.
@@ -978,13 +981,13 @@ Label 12–14px; nilai 24–32px, weight 600–700; supporting text 12px; indika
 
 Pilih chart berdasarkan pertanyaan:
 
-| Pertanyaan | Chart |
-|---|---|
-| Tren dari waktu ke waktu | Line / area |
-| Perbandingan kategori | Bar |
+| Pertanyaan                             | Chart       |
+| -------------------------------------- | ----------- |
+| Tren dari waktu ke waktu               | Line / area |
+| Perbandingan kategori                  | Bar         |
 | Komposisi sederhana (sedikit kategori) | Pie / donut |
-| Distribusi | Histogram |
-| Hubungan dua variabel | Scatter |
+| Distribusi                             | Histogram   |
+| Hubungan dua variabel                  | Scatter     |
 
 Setiap chart punya: judul atau konteks, label dan unit, legend bila lebih dari satu seri, tooltip informatif, rentang waktu/filter bila relevan, state tanpa data, dan representasi data alternatif bila perlu (misal tabel). Warna mengikuti 5.7. Chart tetap terbaca di mobile. Jangan membuat chart hanya untuk mengisi ruang atau memakai dekorasi yang tidak membantu membaca data.
 
@@ -992,15 +995,15 @@ Setiap chart punya: judul atau konteks, label dan unit, legend bila lebih dari s
 
 Default untuk produk berbahasa Indonesia (`id-ID`). Gunakan `Intl.NumberFormat` dan `Intl.DateTimeFormat`, jangan menyusun format dengan string manual.
 
-| Data | Format | Contoh |
-|---|---|---|
-| Rupiah | Pemisah ribuan titik, tanpa desimal kecuali dibutuhkan | `Rp 1.250.000` |
-| Angka desimal | Koma desimal | `12,5` |
-| Persen | Angka + `%` | `12,5%` |
-| Tanggal | `dd MMM yyyy` | `30 Okt 2026` |
-| Waktu | 24 jam | `14.30` |
-| Zona waktu | Simpan UTC; tampilkan WIB/WITA/WIT bila relevan | `14.30 WIB` |
-| Nilai negatif | Tanda minus, bukan hanya warna | `-Rp 50.000` |
+| Data          | Format                                                 | Contoh           |
+| ------------- | ------------------------------------------------------ | ---------------- |
+| Rupiah        | Pemisah ribuan titik, tanpa desimal kecuali dibutuhkan | `Rp 1.250.000` |
+| Angka desimal | Koma desimal                                           | `12,5`         |
+| Persen        | Angka + `%`                                          | `12,5%`        |
+| Tanggal       | `dd MMM yyyy`                                        | `30 Okt 2026`  |
+| Waktu         | 24 jam                                                 | `14.30`        |
+| Zona waktu    | Simpan UTC; tampilkan WIB/WITA/WIT bila relevan        | `14.30 WIB`    |
+| Nilai negatif | Tanda minus, bukan hanya warna                         | `-Rp 50.000`   |
 
 - Selalu tampilkan unit dan mata uang.
 - Bedakan nilai positif, negatif, dan netral dengan tanda atau ikon selain warna.
@@ -1029,12 +1032,12 @@ Default untuk produk berbahasa Indonesia (`id-ID`). Gunakan `Intl.NumberFormat` 
 
 Pilih berdasarkan tujuan: screenshot produk untuk fitur, fotografi untuk storytelling, ilustrasi untuk konsep abstrak, avatar untuk identitas. Hindari stock imagery generik yang tidak menambah konteks.
 
-| Konteks | Rasio |
-|---|---|
-| Produk | 1:1 |
-| Portfolio, artikel | 16:9 |
-| Avatar | 1:1 |
-| Banner | 16:9 atau sesuai layout |
+| Konteks            | Rasio                   |
+| ------------------ | ----------------------- |
+| Produk             | 1:1                     |
+| Portfolio, artikel | 16:9                    |
+| Avatar             | 1:1                     |
+| Banner             | 16:9 atau sesuai layout |
 
 - Pertahankan aspect ratio; gunakan `object-fit` sesuai konteks; tentukan crop dan focal point; jangan meregangkan gambar.
 - Alt text menjelaskan fungsi atau informasi gambar; gambar dekoratif memakai `alt=""`.
@@ -1054,13 +1057,13 @@ Product UI: hover, focus, expand/collapse, dropdown, modal, drawer, progress, tr
 
 ## 15.2 Marketing (KONTEKSTUAL)
 
-| Efek | Aturan |
-|---|---|
-| Hero / scroll reveal | Fade + translate kecil (≤ 24px), 400–600ms, `ease-standard`, sekali saja per elemen |
-| Marquee | Lambat (satu siklus ≥ 30 detik), berhenti saat hover, statis saat reduced motion, konten ganda bersifat `aria-hidden` |
-| Decorative glow | Intensitas rendah, di belakang konten, `aria-hidden`, tidak menurunkan kontras teks |
-| Floating elements | Terbatas, tidak menutupi konten |
-| Hover | Halus (150ms) |
+| Efek                 | Aturan                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Hero / scroll reveal | Fade + translate kecil (≤ 24px), 400–600ms, `ease-standard`, sekali saja per elemen                                  |
+| Marquee              | Lambat (satu siklus ≥ 30 detik), berhenti saat hover, statis saat reduced motion, konten ganda bersifat `aria-hidden` |
+| Decorative glow      | Intensitas rendah, di belakang konten, `aria-hidden`, tidak menurunkan kontras teks                                    |
+| Floating elements    | Terbatas, tidak menutupi konten                                                                                          |
+| Hover                | Halus (150ms)                                                                                                            |
 
 Jangan membawa marquee atau floating showcase ke dashboard operasional tanpa alasan kuat. Perhatikan performa (animasi hanya `transform` dan `opacity`).
 
@@ -1113,39 +1116,39 @@ Bahasa default mengikuti target pengguna; untuk aplikasi Indonesia gunakan bahas
 
 Label menyebut tindakan dan, bila konteks ambigu, objeknya: `Simpan perubahan`, `Tambah karyawan`, `Buat transaksi`, `Unduh laporan`, `Kirim undangan`. Hindari `Klik di sini`, `Proses`, `Submit`, `OK` bila ada label yang lebih deskriptif. Kamus kata kerja dasar:
 
-| Aksi | Label |
-|---|---|
-| Create | Tambah |
-| Save | Simpan |
-| Update | Perbarui |
-| Delete | Hapus |
-| Cancel | Batal |
-| Confirm | Konfirmasi |
-| Retry | Coba lagi |
-| Search | Cari |
-| Filter | Filter |
-| Export | Ekspor |
-| Download | Unduh |
-| Upload | Unggah |
-| Close | Tutup |
+| Aksi     | Label      |
+| -------- | ---------- |
+| Create   | Tambah     |
+| Save     | Simpan     |
+| Update   | Perbarui   |
+| Delete   | Hapus      |
+| Cancel   | Batal      |
+| Confirm  | Konfirmasi |
+| Retry    | Coba lagi  |
+| Search   | Cari       |
+| Filter   | Filter     |
+| Export   | Ekspor     |
+| Download | Unduh      |
+| Upload   | Unggah     |
+| Close    | Tutup      |
 
 ## 17.3 Feedback
 
 Sebut objek bila memungkinkan (`Karyawan berhasil ditambahkan.`); bentuk generik di bawah dipakai jika objek tidak relevan.
 
-| Konteks | Copy |
-|---|---|
-| Simpan berhasil | Data berhasil disimpan. |
-| Perbarui berhasil | Data berhasil diperbarui. |
-| Hapus berhasil | Data berhasil dihapus. |
-| Tambah gagal | Data gagal ditambahkan. |
-| Perbarui gagal | Data gagal diperbarui. |
-| Hapus gagal | Data gagal dihapus. |
-| Jaringan | Koneksi terputus. Periksa koneksi internet Anda. |
-| Error umum | Terjadi kesalahan. Silakan coba lagi. |
-| Memuat | Memuat data... |
-| Menyimpan | Menyimpan... |
-| Memproses | Memproses... |
+| Konteks           | Copy                                             |
+| ----------------- | ------------------------------------------------ |
+| Simpan berhasil   | Data berhasil disimpan.                          |
+| Perbarui berhasil | Data berhasil diperbarui.                        |
+| Hapus berhasil    | Data berhasil dihapus.                           |
+| Tambah gagal      | Data gagal ditambahkan.                          |
+| Perbarui gagal    | Data gagal diperbarui.                           |
+| Hapus gagal       | Data gagal dihapus.                              |
+| Jaringan          | Koneksi terputus. Periksa koneksi internet Anda. |
+| Error umum        | Terjadi kesalahan. Silakan coba lagi.            |
+| Memuat            | Memuat data...                                   |
+| Menyimpan         | Menyimpan...                                     |
+| Memproses         | Memproses...                                     |
 
 Pesan menjelaskan kondisi: success (apa yang berhasil), error (apa yang gagal dan langkah berikutnya), warning (risiko), empty (mengapa kosong dan apa yang bisa dilakukan), loading (proses yang berjalan bila cukup lama).
 
@@ -1159,15 +1162,15 @@ Judul `Hapus data ini?` · Deskripsi `Data yang dihapus tidak dapat dipulihkan.`
 
 ## 18.1 Stack baseline
 
-| Layer | Teknologi (Baseline) |
-|---|---|
-| Framework | Next.js 16 App Router |
-| Styling | Tailwind CSS v4, CSS-first lewat `globals.css` |
-| Font | Inter lewat `next/font/google` |
-| Icon | Lucide / inline SVG |
-| Notification | React Hot Toast |
-| HTTP client | Axios |
-| Komponen | `apps/web/src/components/` |
+| Layer        | Teknologi (Baseline)                             |
+| ------------ | ------------------------------------------------ |
+| Framework    | Next.js 16 App Router                            |
+| Styling      | Tailwind CSS v4, CSS-first lewat `globals.css` |
+| Font         | Inter lewat `next/font/google`                 |
+| Icon         | Lucide / inline SVG                              |
+| Notification | React Hot Toast                                  |
+| HTTP client  | Axios                                            |
+| Komponen     | `apps/web/src/components/`                     |
 
 Periksa repository aktual sebelum mengasumsikan versi, dependency, atau struktur masih sama.
 
@@ -1232,6 +1235,20 @@ Struktur usulan (Standar V3). Ini bukan pengganti otomatis konfigurasi existing;
   --color-brand-ink: var(--brand-ink);
   --color-brand-ink-dark: var(--brand-ink-dark);
   --color-brand-ink-muted: var(--brand-ink-muted);
+
+  /* Semantic Colors */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-dark: var(--danger-dark);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /* Overlay */
+  --color-overlay: var(--overlay);
 }
 
 /* Override skala Tailwind default (periksa dampak pada shadcn) */
@@ -1281,6 +1298,95 @@ Optimalkan ukuran gambar; hindari render dan state update yang tidak perlu; bata
 
 Perubahan token, komponen, atau pola harus diikuti pembaruan dokumen ini dan dokumentasi komponen terkait. Jangan biarkan dokumen mendeskripsikan implementasi yang sudah tidak ada.
 
+## 18.9 UI Code Recipes (Cheatsheet Tailwind v4)
+
+Gunakan pola class standar ini agar kode UI di seluruh `apps/web` seragam:
+
+### 1. Button Variants
+```tsx
+// Primary Button (Default 40px)
+<button className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-brand-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+  {isLoading ? <Spinner className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+  {isLoading ? "Menyimpan..." : "Tambah Data"}
+</button>
+
+// Secondary / Outline Button
+<button className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-brand-line bg-brand-surface px-4 text-sm font-medium text-brand-ink-dark transition-colors duration-150 hover:bg-brand-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 disabled:opacity-50">
+  Batal
+</button>
+
+// Destructive Button
+<button className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-danger px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-danger-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 disabled:opacity-50">
+  Hapus Akun
+</button>
+```
+
+### 2. Form Input Field
+```tsx
+<div className="flex flex-col gap-1.5">
+  <label htmlFor="email" className="text-sm font-medium text-brand-ink-dark">
+    Email Perusahaan <span className="text-danger">*</span>
+  </label>
+  <input
+    id="email"
+    type="email"
+    placeholder="nama@perusahaan.com"
+    className="h-10 w-full rounded-md border border-brand-line-strong bg-brand-surface px-3 text-sm text-brand-ink-dark placeholder:text-brand-ink-muted transition-colors duration-150 hover:border-brand-ink-muted focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 disabled:bg-brand-surface-alt disabled:opacity-50"
+  />
+  {/* Helper Text */}
+  <p className="text-xs text-brand-ink-muted">Gunakan email resmi yang aktif.</p>
+  {/* Error State: ganti border ke `border-danger` dan tambahkan error message */}
+  {/* <p className="text-xs text-danger">Masukkan alamat email yang valid.</p> */}
+</div>
+```
+
+### 3. Status Badge / Pill
+```tsx
+// Success Badge
+<span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-medium text-success">
+  <span className="h-1.5 w-1.5 rounded-full bg-success" />
+  Aktif
+</span>
+
+// Warning Badge
+<span className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-medium text-warning">
+  <span className="h-1.5 w-1.5 rounded-full bg-warning" />
+  Menunggu Review
+</span>
+
+// Danger Badge
+<span className="inline-flex items-center gap-1.5 rounded-full bg-danger-soft px-2.5 py-0.5 text-xs font-medium text-danger-dark">
+  <span className="h-1.5 w-1.5 rounded-full bg-danger" />
+  Nonaktif
+</span>
+```
+
+### 4. Empty State Container
+```tsx
+<div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-brand-line bg-brand-surface p-8 text-center">
+  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-surface-alt text-brand-ink-muted">
+    <FolderOpen className="h-6 w-6" />
+  </div>
+  <h3 className="mt-3 text-base font-semibold text-brand-ink-dark">Belum ada data</h3>
+  <p className="mt-1 max-w-sm text-sm text-brand-ink-muted">
+    Data kursus yang kamu tambahkan akan muncul secara otomatis di tabel ini.
+  </p>
+  <button className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark">
+    <Plus className="h-4 w-4" /> Tambah Sekarang
+  </button>
+</div>
+```
+
+### 5. Skeleton Loading State
+```tsx
+// Card Skeleton
+<div className="flex flex-col gap-3 rounded-xl border border-brand-line bg-brand-surface p-4">
+  <div className="h-4 w-1/3 animate-pulse rounded bg-brand-surface-alt" />
+  <div className="h-8 w-2/3 animate-pulse rounded bg-brand-surface-alt" />
+  <div className="h-3 w-1/2 animate-pulse rounded bg-brand-surface-alt" />
+</div>
+```
+
 ---
 
 # 19. UI Quality Assurance
@@ -1316,22 +1422,26 @@ Setelah mengubah token atau komponen bersama: periksa halaman lain yang memakain
 Pola berikut boleh dipakai jika sesuai kebutuhan, tetapi bukan default.
 
 **Layout generik**
+
 - Semua halaman memakai hero centered, heading besar di tengah, atau tiga kolom.
 - Semua konten dijadikan card; semua dashboard berupa grid statistic card; semua form dalam card besar di tengah.
 - Semua heading dua warna; semua section diawali eyebrow; semua halaman memakai split header atau urutan section yang sama.
 
 **Visual noise**
+
 - Gradient dekoratif, glassmorphism, glow berlebihan, shadow tebal tanpa tujuan.
 - Border di setiap elemen; radius besar di semua komponen; badge dan pill berlebihan.
 - Ikon, ilustrasi, atau chart hanya untuk mengisi ruang; watermark besar yang mengganggu konten.
 - Animasi infinite tanpa fungsi.
 
 **Hierarchy buruk**
+
 - Semua teks besar; semua tombol terlihat primary; informasi penting di teks kecil.
 - Warna aksen di terlalu banyak elemen; heading terlalu besar di dashboard.
 - Whitespace terlalu luas di aplikasi padat data.
 
 **Sistem dan kualitas**
+
 - Menambah warna, font, atau token tanpa persetujuan; mengarang token yang belum didefinisikan.
 - Placeholder sebagai label.
 - Spinner untuk semua proses.
@@ -1387,28 +1497,34 @@ Pola berikut boleh dipakai jika sesuai kebutuhan, tetapi bukan default.
 UI selesai jika kriteria yang relevan terpenuhi.
 
 **Design**
+
 - [ ] Layout sesuai tujuan halaman; hierarchy jelas; density sesuai konteks.
 - [ ] Identitas StackPlus terasa tanpa memaksakan semua produk sama.
 - [ ] Tidak memakai template secara membabi buta; tidak semua konten dipaksa menjadi card.
 
 **Token dan komponen**
+
 - [ ] Token yang sesuai dipakai; tidak ada nilai arbitrer atau token duplikat.
 - [ ] Komponen existing diperiksa; ukuran dan variant sesuai standar.
 - [ ] Tidak ada utility yang diasumsikan tersedia tanpa verifikasi.
 
 **State dan interaksi**
+
 - [ ] Loading, empty, dan error state tersedia sesuai standar.
 - [ ] Tombol dan link berfungsi; form punya label dan validasi.
 - [ ] Format angka, mata uang, dan tanggal mengikuti 13.6.
 
 **Responsive**
+
 - [ ] Mobile, tablet, desktop berfungsi; tidak ada horizontal overflow; tidak ada elemen yang menutupi konten.
 
 **Accessibility**
+
 - [ ] Semantic HTML; fokus terlihat; keyboard berfungsi.
 - [ ] Label dan accessible name tersedia; kontras diperiksa; status tidak hanya warna; reduced motion dihormati.
 
 **Teknis**
+
 - [ ] Tidak ada fitur atau dependency tambahan yang tidak diperlukan.
 - [ ] Test atau pemeriksaan relevan dijalankan; regression QA bila token/komponen bersama berubah.
 - [ ] Browser QA dilakukan bila tersedia; batasan pemeriksaan dilaporkan.
@@ -1431,11 +1547,11 @@ Warm background + surface putih/cream + biru sebagai aksen utama + tipografi ber
 
 ## 23.3 Status utility (Baseline, verifikasi sebelum dipakai)
 
-| Item | Status tercatat |
-|---|---|
-| `animate-pulse` | Tersedia |
-| `.card-hover`, `.hide-scrollbar`, `.reveal`, komponen `Reveal` | Belum tersedia |
-| Marquee dan floating animation | Referensi desain, bukan utility. Implementasikan di `globals.css` mengikuti 15.2 bila dibutuhkan |
+| Item                                                                   | Status tercatat                                                                                    |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `animate-pulse`                                                      | Tersedia                                                                                           |
+| `.card-hover`, `.hide-scrollbar`, `.reveal`, komponen `Reveal` | Belum tersedia                                                                                     |
+| Marquee dan floating animation                                         | Referensi desain, bukan utility. Implementasikan di `globals.css` mengikuti 15.2 bila dibutuhkan |
 
 ## 23.4 Pola marketing yang sudah ada (boleh dipertahankan untuk konteks marketing)
 
@@ -1447,19 +1563,19 @@ Login, dashboard shell, sidebar, topbar, data table, CRUD form, loading skeleton
 
 ## 23.6 Keputusan V3 yang menyelesaikan perbedaan V1 dan V2
 
-| Hal | Keputusan | Alasan |
-|---|---|---|
-| Durasi transisi | 100–200ms (V1: 200–300ms) | Interaksi lebih responsif. Komponen yang sudah memakai 200–300ms tidak wajib diubah segera |
-| Nama semantik | `danger` (V2: `error`) | Konsisten dengan V1 dan varian tombol Destructive |
-| Warna teks danger | `#B91C1C` di atas soft background | `#DC2626` di atas `#FEF2F2` mendekati batas 4.5:1 |
-| Skala 4px | Ditambah `space-1.5` (6px); dimensi kontrol dipisah dari skala spacing | Gap 6px dan padding tooltip dipakai V2 |
-| Type scale | Ditambah `text-compact` 13px; tombol large 16px (bukan 15px); line-height 5xl/6xl dalam px | Menghilangkan ukuran di luar skala |
-| Checkbox | 18px default, 16/20px mengikuti ukuran kontrol | V2 menyebut dua nilai berbeda |
-| Label tombol | Kata kerja dasar + objek bila ambigu | V1 menolak label generik; V2 membakukan kata kerja dasar |
-| Border kontrol | `brand-line-strong` untuk input, select, checkbox | `brand-line` terlalu tipis untuk batas kontrol (kontras UI 3:1) |
-| Prioritas | Urutan V1 (fungsi → aksesibilitas → hierarchy → konsistensi → identitas → estetika) | Memberi aturan penyelesaian konflik |
-| Status nilai | Satu sistem: Baseline / Standar V3 / (baru), plus kekuatan WAJIB/KONTEKSTUAL/BEBAS | Menghindari "Proposed — Mandatory" |
-| Token baru | `brand-primary-soft`, `brand-ink-muted`, `brand-line-strong`, `overlay`, warna chart | V1 dan V2 menyebut state ini tanpa nilai |
+| Hal               | Keputusan                                                                                    | Alasan                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Durasi transisi   | 100–200ms (V1: 200–300ms)                                                                  | Interaksi lebih responsif. Komponen yang sudah memakai 200–300ms tidak wajib diubah segera |
+| Nama semantik     | `danger` (V2: `error`)                                                                   | Konsisten dengan V1 dan varian tombol Destructive                                           |
+| Warna teks danger | `#B91C1C` di atas soft background                                                          | `#DC2626` di atas `#FEF2F2` mendekati batas 4.5:1                                       |
+| Skala 4px         | Ditambah `space-1.5` (6px); dimensi kontrol dipisah dari skala spacing                     | Gap 6px dan padding tooltip dipakai V2                                                      |
+| Type scale        | Ditambah `text-compact` 13px; tombol large 16px (bukan 15px); line-height 5xl/6xl dalam px | Menghilangkan ukuran di luar skala                                                          |
+| Checkbox          | 18px default, 16/20px mengikuti ukuran kontrol                                               | V2 menyebut dua nilai berbeda                                                               |
+| Label tombol      | Kata kerja dasar + objek bila ambigu                                                         | V1 menolak label generik; V2 membakukan kata kerja dasar                                    |
+| Border kontrol    | `brand-line-strong` untuk input, select, checkbox                                          | `brand-line` terlalu tipis untuk batas kontrol (kontras UI 3:1)                           |
+| Prioritas         | Urutan V1 (fungsi → aksesibilitas → hierarchy → konsistensi → identitas → estetika)     | Memberi aturan penyelesaian konflik                                                         |
+| Status nilai      | Satu sistem: Baseline / Standar V3 / (baru), plus kekuatan WAJIB/KONTEKSTUAL/BEBAS           | Menghindari "Proposed — Mandatory"                                                         |
+| Token baru        | `brand-primary-soft`, `brand-ink-muted`, `brand-line-strong`, `overlay`, warna chart | V1 dan V2 menyebut state ini tanpa nilai                                                    |
 
 ---
 

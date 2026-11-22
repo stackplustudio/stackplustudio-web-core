@@ -116,6 +116,7 @@ Jika kontrak existing berbeda, ikuti yang existing dan catat di PR; aturan di ba
 - [ ] Pemeriksaan kepemilikan data (IDOR) pada setiap endpoint ber-`:id`.
 - [ ] DTO create, update, dan respons; tidak ada field sensitif di respons.
 - [ ] Paginasi pada daftar (default 20, maks 100).
+- [ ] Filter soft delete (`where: { deletedAt: null }`) dan tenant (`where: { tenantId }`) pada query bila model menerapkannya (`docs/database-standards.md`).
 - [ ] Unit test service dan guard; e2e untuk 401, 403, 400, dan kasus IDOR.
 - [ ] Rate limit tambahan bila endpoint sensitif (login, reset password, OTP).
 

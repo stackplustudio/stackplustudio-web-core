@@ -71,9 +71,9 @@ ubah schema.prisma
 | `prisma db push` | **Hanya** lokal untuk prototipe sementara | Tidak membuat riwayat; **DILARANG** di staging/production. Sebelum PR, ganti dengan migrasi sungguhan |
 | `prisma migrate reset` | **Hanya** database lokal/test | Menghapus semua data |
 
-Perintah dijalankan lewat package database, misal `pnpm --filter @cahyodev/database exec prisma migrate deploy` (nama scope akan diganti pada proyek klien; lihat `docs/delivery-sop.md`).
+Perintah dijalankan lewat package database, misal `pnpm --filter database exec prisma migrate deploy` (atau scope `@cahyodev/database`/sesuai nama package di `packages/database/package.json`).
 
-> **Catatan konsistensi:** `docs/newproject.md` saat ini memakai `pnpm db:push` untuk model baru. Karena CI menjalankan `migrate deploy`, model baru tanpa file migrasi tidak akan ada di database CI dan production. Perbarui `newproject.md` agar memakai `migrate dev`.
+> **Catatan konsistensi:** `docs/newproject.md`, `docs/handover.md`, dan `docs/prd-template.md` sudah diselaraskan untuk selalu memakai `prisma migrate dev --name <nama>` saat menambahkan model baru. Jangan pernah memakai `db push` sebagai alur kerja utama.
 
 ### 3.1 Aturan migrasi
 

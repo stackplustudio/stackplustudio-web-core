@@ -13,8 +13,8 @@
    pnpm install
    cp .env.example .env
    pnpm db:generate
-   pnpm db:push
-   pnpm --filter @cahyodev/database prisma db seed
+   pnpm --filter database exec prisma migrate dev
+   pnpm --filter database prisma db seed
    ```
 3. **Verifikasi Server Berjalan**:
    ```bash

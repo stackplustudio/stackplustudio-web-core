@@ -96,7 +96,7 @@ Sesuaikan variabel database, JWT secrets, dan port:
 3. Sinkronisasi database dan generate Prisma client:
 ```bash
 pnpm db:generate
-pnpm db:push
+pnpm --filter database exec prisma migrate dev
 ```
 
 4. Jalankan development server:
@@ -118,27 +118,27 @@ Selalu jadi langkah pertama. Buka `packages/database/prisma/schema.prisma`, tamb
 
 ```prisma
 model Course {
-  id          String   @id @default(uuid())
+  id          String   @id @default(cuid())
   title       String
   description String
-  price       Int
+  price       Int      // Rupiah bulat, dilarang Float
   modules     Module[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
 
 model Module {
-  id       String @id @default(uuid())
+  id       String @id @default(cuid())
   title    String
   courseId String
   course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 }
 ```
 
-Lalu sinkronkan ke database dan perbarui tipe Prisma Client:
+Lalu buat file migrasi dan perbarui tipe Prisma Client:
 
 ```bash
-pnpm db:push
+pnpm --filter database exec prisma migrate dev --name add-courses
 pnpm db:generate
 ```
 
@@ -204,7 +204,7 @@ pnpm build
 Core System ibarat tanah yang sudah ada fondasi cor-coran, pagar, dan satpamnya. Setiap proyek baru tinggal:
 
 1. **"Beli tanah baru"** dengan desain yang sama → Tahap 1 (setup Git & repo template).
-2. **"Bikin denah ruangan baru"** → Edit `packages/database/prisma/schema.prisma` lalu `pnpm db:push`.
+2. **"Bikin denah ruangan baru"** → Edit `packages/database/prisma/schema.prisma` lalu buat migrasi dengan `pnpm --filter database exec prisma migrate dev --name <nama>`.
 3. **"Bangun tembok ruangan"** → `npx @nestjs/cli g resource` di `apps/api`.
 4. **"Cat dan hias ruangannya"** → Slicing UI di Next.js App Router dengan panduan [`docs/ui.md`](./ui.md).
 5. **"Inspeksi kualitas"** → Jalankan `pnpm typecheck`, `pnpm lint`, dan `pnpm test:cov`.
@@ -217,7 +217,7 @@ Core System ibarat tanah yang sudah ada fondasi cor-coran, pagar, dan satpamnya.
 - [ ] Clone / setup lokal, pastikan `.git` sudah terhubung ke repo klien baru (bukan core)
 - [ ] Set identitas Git Stack Plus Studio (`stackplustudio@gmail.com`)
 - [ ] `pnpm install` + konfigurasi `.env` dari `.env.example`
-- [ ] `pnpm db:generate` dan `pnpm db:push`
+- [ ] `pnpm db:generate` dan `pnpm --filter database exec prisma migrate dev`
 - [ ] Tambah model Prisma di `packages/database/prisma/schema.prisma`
 - [ ] Generate modul backend dengan `npx @nestjs/cli g resource` di `apps/api`
 - [ ] Proteksi endpoint dengan `@UseGuards(JwtAuthGuard, RolesGuard)`

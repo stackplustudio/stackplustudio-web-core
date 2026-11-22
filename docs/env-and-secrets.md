@@ -26,6 +26,17 @@ Daftar disusun dari dokumentasi existing. **Verifikasi** terhadap `.env.example`
 
 Variabel tambahan proyek (email, storage, pembayaran, monitoring, dll.) **WAJIB** ditambahkan ke tabel ini dengan kolom yang sama.
 
+### 1.1 Konvensi Penamaan Variabel Eksternal (Third-Party Extensions)
+
+Untuk menjaga konsistensi lintas proyek klien, gunakan konvensi penamaan standar berikut jika menambahkan layanan eksternal:
+
+| Kategori | Variabel | Sifat | Deskripsi |
+|---|---|---|---|
+| **File Storage** | `STORAGE_BUCKET_NAME`<br>`STORAGE_ACCESS_KEY`<br>`STORAGE_SECRET_KEY`<br>`NEXT_PUBLIC_STORAGE_URL` | Konfigurasi<br>**Secret**<br>**Secret**<br>**Publik** | Nama bucket penyimpanan media.<br>Kredensial S3 / Supabase.<br>Secret key S3 / Supabase.<br>Base URL CDN publik untuk rendering file di browser. |
+| **Email Transaksional** | `RESEND_API_KEY`<br>`EMAIL_FROM` | **Secret**<br>Konfigurasi | API key penyedia layanan email (Resend).<br>Alamat pengirim (contoh: `no-reply@klien.com`). |
+| **Payment Gateway** | `MIDTRANS_SERVER_KEY`<br>`MIDTRANS_CLIENT_KEY`<br>`MIDTRANS_IS_PRODUCTION` | **Secret**<br>**Publik**<br>Konfigurasi | Server key backend untuk transaksi Midtrans.<br>Client key untuk Snap UI frontend.<br>Boolean flag (`true` / `false`). |
+| **Monitoring / Sentry** | `SENTRY_DSN`<br>`NEXT_PUBLIC_SENTRY_DSN` | Konfigurasi<br>**Publik** | DSN pelacakan error backend NestJS.<br>DSN pelacakan error browser Next.js. |
+
 Sifat variabel:
 - **Secret:** tidak boleh ada di repository, log, screenshot, atau chat.
 - **Konfigurasi:** tidak sensitif, tetapi tetap tidak di-hardcode.
