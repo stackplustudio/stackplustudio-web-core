@@ -39,7 +39,7 @@
   1. `pnpm typecheck` (0 error)
   2. `pnpm lint` (0 error)
   3. `pnpm test:cov` (cakupan kode > 70%)
-* **Bila Menemui Kendala (Blocker)**: Hubungi Senior Lead (Budi Cahyono) dengan menyertakan:
+* **Bila Menemui Kendala (Blocker)**: Hubungi Tech Lead / Senior Architect dengan menyertakan:
   1. Apa yang sedang dicoba lakukan.
   2. Pesan error lengkap / screenshot terminal.
   3. Langkah yang sudah kamu coba untuk memperbaikinya.

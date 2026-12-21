@@ -16,10 +16,24 @@
     "perf:spike": "k6 run perf/k6/scenarios/spike.js",
     "perf:soak": "k6 run perf/k6/scenarios/soak.js",
     "db:generate": "turbo run db:generate",
-    "db:push": "turbo run db:push"
+    "db:migrate": "pnpm --filter @stackplus/database db:migrate",
+    "db:migrate:deploy": "pnpm --filter @stackplus/database db:migrate:deploy",
+    "db:push": "turbo run db:push",
+    "db:seed": "pnpm --filter @stackplus/database db:seed",
+    "db:bootstrap-admin": "pnpm --filter @stackplus/database db:bootstrap-admin"
   },
   "devDependencies": {
     "turbo": "^2.x.x"
+  },
+  "pnpm": {
+    "overrides": {
+      "proxy-addr": ">=2.0.8",
+      "body-parser": ">=2.4.0",
+      "multer": ">=2.5.0",
+      "nanoid": ">=3.3.18",
+      "browserslist": ">=4.28.7",
+      "source-map-js": ">=1.2.2"
+    }
   },
   "packageManager": "pnpm@9.0.0"
 }

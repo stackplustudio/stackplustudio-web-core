@@ -22,7 +22,7 @@ Alternatif di bawah adalah **lima pilihan per lapisan**, bukan lima layanan waji
    - `DATABASE_URL`: pooled connection untuk koneksi aplikasi.
    - `DIRECT_URL`: koneksi langsung untuk Prisma Migrate.
 4. Buat `JWT_SECRET` dan `JWT_REFRESH_SECRET` yang kuat dan berbeda. Contoh generator lokal: `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"`.
-5. Terapkan migrasi production dengan `pnpm --filter @cahyodev/database exec prisma migrate deploy` setelah migration files tersedia dan sudah direview. Jangan menjalankan `prisma db push` sebagai mekanisme schema deployment production.
+5. Terapkan migrasi production dengan `pnpm --filter @stackplus/database exec prisma migrate deploy` setelah migration files tersedia dan sudah direview. Jangan menjalankan `prisma db push` sebagai mekanisme schema deployment production.
 6. Pastikan semua origin dan URL memakai HTTPS di production, lalu catat siapa yang berwenang mengakses secret dan backup.
 
 ## 3. Jalur utama: Vercel + Railway + Neon
@@ -32,7 +32,7 @@ Alternatif di bawah adalah **lima pilihan per lapisan**, bukan lima layanan waji
 1. Buat project PostgreSQL di Neon dan pilih region sedekat mungkin dengan API Railway.
 2. Salin pooled connection string untuk `DATABASE_URL` dan direct connection string untuk `DIRECT_URL`.
 3. Simpan kedua nilai di secret environment Railway. Jangan menaruhnya pada `NEXT_PUBLIC_*` atau di repository.
-4. Dari lingkungan rilis yang aman, jalankan `pnpm --filter @cahyodev/database exec prisma migrate deploy`.
+4. Dari lingkungan rilis yang aman, jalankan `pnpm --filter @stackplus/database exec prisma migrate deploy`.
 5. Verifikasi endpoint API `/health`, lalu jalankan smoke test read/write non-destruktif pada data uji.
 6. Atur backup sesuai retention plan akun dan lakukan uji restore secara berkala.
 
@@ -41,7 +41,7 @@ Dokumentasi: [Neon — Connect from any app](https://neon.tech/docs/connect/conn
 ### B. Railway — backend
 
 1. Buat service dari repository GitHub.
-2. Pertahankan root repository sebagai build context workspace; atur Dockerfile path ke `apps/api/Dockerfile` bila memakai Dockerfile.
+2. Pertahankan root repository sebagai build context workspace; jalankan API secara native dengan Node.js (`pnpm install --frozen-lockfile && pnpm db:generate && pnpm --filter api build` lalu `pnpm --filter api start:prod`). Tanpa Docker.
 3. Pastikan service menjalankan API pada `process.env.PORT`; aplikasi saat ini memakai port 3001 sebagai fallback lokal.
 4. Tambahkan variables berikut ke service:
    - `DATABASE_URL` dan `DIRECT_URL` dari Neon.
@@ -107,31 +107,30 @@ Untuk setiap alternatif, sambungkan repository yang sama, pilih `apps/web` sebag
 
 Semua pilihan di bawah menjalankan Node/NestJS. Gunakan health check `GET /health`, injeksikan secret sebagai environment variables, dan set `FRONTEND_URL` ke domain frontend aktif.
 
-1. **Render Web Service** — container atau Node service.
-   - Buat service dengan root/build context repository; untuk Docker gunakan `apps/api/Dockerfile`.
+1. **Render Web Service** — native Node.js service.
+   - Buat service dengan root/build context repository; gunakan build command `pnpm install --frozen-lockfile && pnpm db:generate && pnpm --filter api build` dan start command `pnpm --filter api start:prod`.
    - Set `DATABASE_URL`, `DIRECT_URL`, kedua JWT secret, expiry, `FRONTEND_URL`, dan `NODE_ENV`.
    - Pastikan port mengikuti `PORT`, health check path `/health`, lalu deploy dan cek logs.
-   - Dokumen: [Render — Docker](https://render.com/docs/docker).
-2. **Fly.io** — jalankan image/container dekat region database.
-   - Siapkan konfigurasi Fly app dan Docker build context di root monorepo dengan Dockerfile API.
+   - Dokumen: [Render — Web Services](https://render.com/docs/web-services).
+2. **Fly.io** — jalankan Node.js buildpack/runtime dekat region database (tanpa Dockerfile).
+   - Siapkan konfigurasi Fly app di root monorepo dengan runtime Node.js.
    - Atur internal port sesuai `PORT`, health check `/health`, dan secrets via `fly secrets`.
    - Deploy ke staging, verifikasi health check, kemudian scale/attach domain sesuai kebutuhan.
    - Dokumen: [Fly.io — Launch](https://fly.io/docs/launch/), [Fly.io — Secrets](https://fly.io/docs/apps/secrets/).
-3. **Northflank** — service berbasis Git atau container.
-   - Buat project/service dan sambungkan repo; tetapkan Dockerfile `apps/api/Dockerfile` dengan workspace root sebagai context.
+3. **Northflank** — service berbasis Git dengan buildpack Node.js.
+   - Buat project/service dan sambungkan repo; gunakan build native `pnpm` dari root monorepo.
    - Konfigurasi secrets, port service, health check `/health`, dan domain.
    - Deploy preview/staging, validasi database serta CORS, lalu promosikan release.
    - Dokumen: [Northflank — Deploy services](https://northflank.com/docs/v1/application/deploy).
-4. **DigitalOcean App Platform** — deploy container dari repository.
-   - Buat app dari GitHub, definisikan service API dan Dockerfile path di `apps/api`.
+4. **DigitalOcean App Platform** — deploy native Node.js service dari repository.
+   - Buat app dari GitHub, definisikan service API dengan runtime Node.js dan `pnpm`.
    - Set run-time variables/secrets, HTTP port, dan health check `/health`.
    - Deploy, verifikasi logs dan endpoint publik, lalu kaitkan domain.
    - Dokumen: [DigitalOcean — App Platform](https://docs.digitalocean.com/products/app-platform/).
-5. **Google Cloud Run** — serverless container runtime.
-   - Build image dengan root monorepo sebagai context dan `apps/api/Dockerfile` sebagai Dockerfile; push ke Artifact Registry.
-   - Buat Cloud Run service, allow public invocation hanya bila API memang publik, atur container port dan secrets.
-   - Set `DATABASE_URL`, `DIRECT_URL`, JWT secrets, `FRONTEND_URL`, lalu deploy revision dan uji `/health`.
-   - Dokumen: [Google Cloud Run — Deploy a container](https://cloud.google.com/run/docs/deploying).
+5. **VPS (Node.js + systemd / PM2 + Nginx)** — deployment langsung tanpa container.
+   - Build artefak di host/CI menggunakan Node.js 20+ dan `pnpm`, jalankan service dengan `systemd` atau PM2.
+   - Letakkan reverse proxy HTTPS (Nginx/Caddy) di depan port `PORT` dan arahkan health check ke `/health`.
+   - Simpan secrets di environment file milik user service dengan permission ketat (`600`).
 
 ## 6. Lima alternatif PostgreSQL selain Neon
 

@@ -12,7 +12,7 @@
 | **Klien / Partner** | PT Solusi Digital Indonesia |
 | **Versi PRD** | v1.0 |
 | **Status** | Disetujui (Approved) |
-| **Lead Developer** | Budi Cahyono (Senior Architect) |
+| **Lead Developer** | Senior Architect (Tech Lead) |
 | **Junior / Implementer** | [Nama Developer] |
 | **Target Tanggal Rilis** | 30 Desember 2026 |
 
@@ -175,7 +175,7 @@ model Course {
 | Lapisan | Target Layanan | Konfigurasi Utama |
 |---|---|---|
 | **Frontend** | Vercel | Framework preset Next.js App Router, Root Dir `apps/web` |
-| **Backend API** | Railway | Dockerfile `apps/api/Dockerfile`, Port via `PORT` |
+| **Backend API** | Railway / Node.js PaaS | Native Node.js (`pnpm --filter api start:prod`), Port via `PORT` |
 | **Database** | Neon / Supabase PostgreSQL | `DATABASE_URL` (Pooled/Port 6543) & `DIRECT_URL` (Direct/Port 5432) |
 
 ---

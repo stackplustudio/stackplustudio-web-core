@@ -13,7 +13,7 @@ Sebelum link aplikasi diberikan kepada klien, pastikan semua poin berikut tercen
 - [ ] `pnpm lint` bersih.
 - [ ] `pnpm test:cov` mencapai cakupan > 70%.
 - [ ] `pnpm build` sukses untuk web maupun api.
-- [ ] Seluruh migrasi database diterapkan ke DB produksi (`pnpm --filter @cahyodev/database exec prisma migrate deploy`).
+- [ ] Seluruh migrasi database diterapkan ke DB produksi (`pnpm --filter @stackplus/database exec prisma migrate deploy`).
 - [ ] Akun dummy / data uji coba yang tidak relevan sudah dibersihkan dari database produksi.
 
 ---

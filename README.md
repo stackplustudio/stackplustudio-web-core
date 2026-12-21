@@ -1,295 +1,180 @@
-# 🚀 Stack Plus Studio - Core Engine V1.0 (Fullstack Monorepo)
+# StackPlus Web Core
 
-> **Status Core Engine**: Production Ready · **Terakhir Diperbarui**: 16 November 2026
+Reusable full-stack monorepo master template for **StackPlus Studio** web applications.
 
-Boilerplate Fullstack Web Development kelas *Enterprise* dan *Production-Ready* yang dirancang khusus untuk mempercepat inisiasi proyek klien di **Stack Plus Studio**.
+Built with native Node.js tooling (no Docker required), separated into clear workspace boundaries using **pnpm workspaces** and **Turborepo**:
 
-Dibangun dengan arsitektur **Monorepo (Turborepo)** yang memisahkan:
-
-* **Frontend**: **Next.js 16** (App Router, Tailwind CSS v4, Axios Interceptors, React Hot Toast)
-* **Backend**: **NestJS 11** (Modular Architecture, Helmet, Rate Limiter Throttler, RolesGuard RBAC, IDOR Protection)
-* **Database**: **PostgreSQL** (Supabase / Neon / Docker Local) via **Prisma ORM v5**
-* **Testing & QA**: **Jest** (Unit & Coverage > 70%), **Supertest** (API E2E & SQLi Injection Prevention), **Playwright** (Web Smoke Tests), dan **k6** (Load & Performance Testing)
-* **CI/CD & Security**: **GitHub Actions** (Quality Gate, Docker Validation, Gitleaks Secret Detection, Trivy Vulnerability Scan)
-* **Workspace Management**: **pnpm workspaces** & **Turborepo**
-
-Seluruh komponen berada dalam satu *repository* terintegrasi sehingga proses pengembangan, pengujian otomatis, audit keamanan, hingga deployment dapat dikelola secara terstruktur, aman, dan konsisten.
+- **Frontend (`apps/web`)**: Next.js 16 (App Router), React 19, Tailwind CSS v4, Axios (with automatic refresh queue), React Hot Toast
+- **Backend (`apps/api`)**: NestJS 11, Passport/JWT (access token + rotated HttpOnly refresh cookie), Helmet, Throttler rate limiting, `ValidationPipe`, RBAC & ownership guards
+- **Database (`packages/database`)**: PostgreSQL via Prisma ORM 5 (`@stackplus/database`) with migration-first workflow
+- **Testing**: Jest (unit & coverage gate ≥ 70%), Supertest (API security E2E), Playwright (browser E2E), k6 (performance)
+- **CI/CD & Security**: GitHub Actions (`ci.yml`, `security.yml`), Gitleaks, `pnpm audit`, Trivy filesystem scan
 
 ---
 
-# 📚 Indeks Dokumentasi Lengkap (`docs/`)
+## Documentation Index
 
-Maincore dilengkapi rangkaian dokumentasi operasional dan teknis yang berada di direktori [`docs/`](./docs):
-
-| Dokumen | Deskripsi |
+| Document | Responsibility |
 |---|---|
-| 🏛️ [**`docs/architecture.md`**](./docs/architecture.md) | **Arsitektur Sistem Menyeluruh**: Diagram topologi, aliran data, lapisan keamanan, auth flow, dan skema deployment. |
-| 🛡️ [**`docs/security-rules.md`**](./docs/security-rules.md) | **Aturan & Standar Keamanan**: 7 lapisan keamanan, RBAC, proteksi IDOR, rate limiter, dan checklist backend/frontend. |
-| 💻 [**`docs/coding-standards.md`**](./docs/coding-standards.md) | **Standar Koding Developer**: Konvensi penamaan, struktur modul NestJS, DTO, dan pola komponen React/Axios. |
-| 🗄️ [**`docs/database-standards.md`**](./docs/database-standards.md) | **Standar Database & Prisma**: Skema PostgreSQL, cuid(), migrasi SQL, seeding akun, dan isolasi test database. |
-| 📋 [**`docs/prd-template.md`**](./docs/prd-template.md) | **Template PRD Terisi**: Format PRD terisi contoh nyata (Given-When-Then & RBAC) siap pakai untuk proyek baru. |
-| 📋 [**`docs/newproject.md`**](./docs/newproject.md) | **SOP Memulai Proyek Baru**: Panduan langkah demi langkah inisiasi proyek klien dari template Core System. |
-| 🚀 [**`docs/deployment.md`**](./docs/deployment.md) | **Panduan Deployment**: Vercel (web), Railway (API), Neon/Supabase (PostgreSQL), dan konfigurasi variabel lingkungan. |
-| 🎨 [**`docs/ui.md`**](./docs/ui.md) | **UI Design System**: Token warna, tipografi Inter, tombol pill, dan aturan UI. |
-| 🤝 [**`docs/handover.md`**](./docs/handover.md) | **Protokol Serah-Terima (Handover)**: Prosedur cepat 5 menit onboarding dan rules of engagement junior developer. |
-| 🧪 [**`docs/testing-runbook.md`**](./docs/testing-runbook.md) | **Buku Panduan Testing**: Panduan eksekusi Unit Test, Coverage (>70%), E2E Security, dan safety guard database. |
-| ⚡ [**`docs/perf-testing.md`**](./docs/perf-testing.md) | **Metodologi Performance Testing**: Panduan pengujian beban menggunakan k6 (smoke, load, stress, spike, soak). |
-| 🛡️ [**`docs/security-scanning.md`**](./docs/security-scanning.md) | **Security Scanning**: Panduan audit secret detection (Gitleaks) dan vulnerability scan (Trivy). |
-| 🔄 [**`docs/ci-cd.md`**](./docs/ci-cd.md) | **Pipeline CI/CD**: Rincian alur otomatisasi GitHub Actions (`ci.yml` dan `security.yml`). |
+| [`AGENTS.md`](./AGENTS.md) | Permanent operating rules for developers and AI agents |
+| [`docs/architecture.md`](./docs/architecture.md) | System architecture, module boundaries, auth/request flows, Mermaid diagrams |
+| [`docs/security-rules.md`](./docs/security-rules.md) | Security controls, auth lifecycle, RBAC, IDOR defense, CSRF, checklists |
+| [`docs/database-standards.md`](./docs/database-standards.md) | Schema standards, Prisma migration workflow, query rules, seed & bootstrap |
+| [`docs/brand-assets.md`](./docs/brand-assets.md) | Official StackPlus logo/image catalog, alpha verification, usage rules |
+| [`docs/coding-standards.md`](./docs/coding-standards.md) | Naming conventions, NestJS/React patterns, DTO & Axios standards |
+| [`docs/env-and-secrets.md`](./docs/env-and-secrets.md) | Environment variables, secret generation, isolation rules |
+| [`docs/testing-runbook.md`](./docs/testing-runbook.md) | Running unit, coverage, API E2E, Playwright, and database safety guard |
+| [`docs/perf-testing.md`](./docs/perf-testing.md) | k6 load testing methodology and local target safety guard |
+| [`docs/ci-cd.md`](./docs/ci-cd.md) | Native GitHub Actions quality gate pipeline |
+| [`docs/security-scanning.md`](./docs/security-scanning.md) | Blocking Gitleaks, `pnpm audit`, and Trivy security scanning |
+| [`docs/deployment.md`](./docs/deployment.md) | Non-container deployment guide (Vercel, Railway/Node PaaS, Neon/PostgreSQL) |
+| [`docs/newproject.md`](./docs/newproject.md) | Starting a new product repository from this master template |
+| [`docs/ui.md`](./docs/ui.md) | UI design system, color tokens, typography, and component rules |
 
 ---
 
-# 🛠️ Tech Stack Utama
-
-## Arsitektur & Tooling
-| Teknologi | Fungsi |
-|---|---|
-| **Turborepo** | Orkestrasi build, caching, dan pipeline task monorepo |
-| **pnpm** | Package manager efisien dan workspace boundary management |
-| **Docker** | Multi-stage hardened build dengan non-root user `node` & healthcheck probe |
-| **GitHub Actions** | Otomasi quality gate, build validation, dan security scanning |
-
-## Frontend — `apps/web`
-| Teknologi | Fungsi |
-|---|---|
-| **Next.js 16** | Framework frontend React dengan App Router |
-| **Tailwind CSS v4** | Styling berbasis utility class CSS-first sesuai token [`docs/ui.md`](./docs/ui.md) |
-| **Axios** | HTTP client terpusat dengan automatic Bearer cookie injection |
-| **React Hot Toast** | Notifikasi umpan balik aksi pengguna (tanpa `alert()`) |
-| **Playwright** | Browser end-to-end testing untuk frontend |
-
-## Backend — `apps/api`
-| Teknologi | Fungsi |
-|---|---|
-| **NestJS 11** | Framework backend modular enterprise |
-| **Passport & JWT** | Dual-token authentication (Access Token + Refresh Token HttpOnly) |
-| **Helmet** | HTTP security headers (CSP, XSS, Clickjacking defense) |
-| **Throttler** | Rate limiting (Global 100 req/min, Login endpoint 5 req/min) |
-| **class-validator** | Mass-assignment defense & strict request payload validation |
-| **Jest & Supertest** | Unit testing (coverage threshold > 70%) & E2E API security tests |
-
-## Database — `packages/database`
-| Teknologi | Fungsi |
-|---|---|
-| **Prisma ORM v5** | Object-Relational Mapping & query builder aman |
-| **PostgreSQL** | Database relasional (Supabase, Neon, atau Local Docker) |
-| **Prisma Migrations** | Version control skema SQL database |
-
----
-
-# 📁 Struktur Direktori Monorepo
+## Repository Structure
 
 ```text
-stackplus-core/
+stackplustudio-web-core/
 ├── apps/
-│   ├── api/                    # Backend API (NestJS 11)
+│   ├── api/                    # NestJS 11 REST API
 │   │   ├── src/
-│   │   │   ├── auth/           # Modul Auth, JWT, Guards, Decorators
-│   │   │   ├── users/          # Modul Users (Blueprint CRUD, RBAC, IDOR fix)
-│   │   │   ├── health/         # Endpoint GET /health
-│   │   │   ├── prisma/         # PrismaService singleton
-│   │   │   ├── app.module.ts   # Root Module (Config & Throttler global)
-│   │   │   └── main.ts         # Bootstrap (Helmet, CORS, ValidationPipe)
-│   │   ├── test/               # E2E Supertest & Test Safety Guard
-│   │   └── Dockerfile          # Hardened multi-stage container build
+│   │   │   ├── auth/           # Login, refresh rotation, logout, /auth/me, guards
+│   │   │   ├── users/          # User CRUD blueprint (RBAC + IDOR checks)
+│   │   │   ├── health/         # GET /health database readiness probe
+│   │   │   ├── prisma/         # PrismaService singleton with shutdown hooks
+│   │   │   ├── app.module.ts   # Config validation & global ThrottlerGuard
+│   │   │   └── main.ts         # Helmet, cookie-parser, ValidationPipe, CORS
+│   │   └── test/               # Supertest E2E security tests & DB safety guard
 │   │
-│   └── web/                    # Frontend Web (Next.js 16)
+│   └── web/                    # Next.js 16 App Router frontend
+│       ├── public/brand/       # Web-served transparent StackPlus logo variants
 │       ├── src/
-│       │   ├── app/            # App Router pages & route groups
-│       │   ├── components/     # UI Design System components
-│       │   ├── lib/            # Axios API client (@/lib/axios)
-│       │   └── proxy.ts        # Route protection proxy
-│       └── e2e/                # Playwright smoke test specs
+│       │   ├── app/            # Landing, /login, /dashboard, /dashboard/users
+│       │   ├── components/     # Reusable UI components
+│       │   ├── lib/            # Axios client (refresh interceptor) & brand-assets.ts
+│       │   └── proxy.ts        # Dashboard route redirect hint
+│       └── e2e/                # Playwright smoke & auth route tests
 │
 ├── packages/
-│   └── database/               # Shared Database Package
+│   └── database/               # @stackplus/database (Prisma 5 + PostgreSQL)
 │       ├── prisma/
-│       │   ├── schema.prisma   # Skema Prisma terpusat
-│       │   ├── migrations/     # Riwayat migrasi SQL
-│       │   └── seed.ts         # Database seeder awal
-│       └── index.ts            # Prisma client export
+│       │   ├── schema.prisma   # User & RefreshToken models
+│       │   ├── migrations/     # Committed SQL migration history
+│       │   ├── seed.ts         # Env-driven development seed (no hardcoded creds)
+│       │   └── bootstrap-admin.ts # Explicit one-time production admin bootstrap
+│       └── index.ts
 │
-├── perf/                       # Performance Testing Suite (k6)
-│   └── k6/
-│       ├── scenarios/          # smoke.js, load.js, stress.js, spike.js, soak.js
-│       └── lib/                # Config & safety guard pencegah target produksi
+├── image/                      # Central source of official StackPlus brand assets
+│   ├── logo/transparent/       # Verified alpha-transparent logos (light/dark use)
+│   ├── logo/background/        # Contained logos with solid backgrounds
+│   ├── banners/                # Promotional / hero background imagery
+│   └── guidelines/             # Brand clear-space & construction guide
 │
-├── docs/                       # Dokumentasi arsitektur, UI, dan SOP
-├── .github/workflows/          # CI/CD Workflows (ci.yml & security.yml)
-├── .env.example                # Template konfigurasi environment terpadu
-├── .gitleaks.toml              # Allowlist aturan scan rahasia Gitleaks
-├── .trivyignore                # Rule ignore scanner Trivy
-├── turbo.json                  # Konfigurasi pipeline Turborepo
-└── pnpm-workspace.yaml         # Definisi workspace pnpm
+├── perf/k6/                    # k6 performance test scenarios & safety guard
+├── docs/                       # Canonical engineering documentation
+├── .github/workflows/          # ci.yml & security.yml (native Node.js, no Docker)
+├── .gitleaks.toml              # Minimal secret-scanner allowlist
+├── .env.example                # Placeholder environment template
+├── AGENTS.md                   # Permanent developer & AI agent rules
+├── turbo.json                  # Turborepo task pipeline
+└── pnpm-workspace.yaml         # Workspace package boundaries
 ```
 
 ---
 
-# ⌨️ Daftar Perintah Utama (Workspace Scripts)
+## Prerequisites
 
-Seluruh perintah dijalankan dari **root folder monorepo**:
-
-### Pengembangan & Build
-```bash
-# Menjalankan frontend (localhost:3000) dan backend (localhost:3001) secara bersamaan
-pnpm dev
-
-# Membangun build produksi untuk semua aplikasi
-pnpm build
-```
-
-### Quality Gates & Validasi Kode
-```bash
-# Memeriksa integritas tipe TypeScript di semua paket
-pnpm typecheck
-
-# Menjalankan linting (gate checking tanpa autofix)
-pnpm lint
-
-# Menjalankan linting dengan perbaikan otomatis (khusus developer lokal)
-pnpm --filter api run lint:fix
-```
-
-### Pengujian Otomatis (Automated Tests)
-```bash
-# Menjalankan seluruh unit test backend
-pnpm test
-
-# Menjalankan unit test dengan laporan cakupan kode (coverage gate > 70%)
-pnpm test:cov
-
-# Menjalankan API E2E & security integration tests
-pnpm test:e2e
-
-# Menjalankan frontend E2E browser tests (Playwright)
-pnpm --filter web test:e2e
-```
-
-### Database Management (Prisma)
-```bash
-# Generate Prisma Client setelah mengubah schema.prisma
-pnpm db:generate
-
-# Mendorong perubahan schema.prisma ke database pengembangan
-pnpm db:push
-
-# Mengisi database dengan akun seeder default
-pnpm --filter @cahyodev/database prisma db seed
-```
-
-### Pengujian Beban & Performa (k6)
-```bash
-pnpm perf:smoke    # Uji verifikasi dasar (1-5 VU)
-pnpm perf:load     # Uji beban target normal
-pnpm perf:stress   # Uji batas daya tahan sistem
-pnpm perf:spike    # Uji lonjakan trafik mendadak
-pnpm perf:soak     # Uji ketahanan memori jangka panjang
-```
+- **Node.js**: 20 LTS or newer
+- **pnpm**: 9.x
+- **PostgreSQL**: Local native PostgreSQL installation or an isolated hosted PostgreSQL branch (e.g., Neon, Supabase) — **Docker is not used or required**
 
 ---
 
-# ⚙️ Panduan Setup Cepat (Quick Start)
+## Quick Start
 
-### 1. Prasyarat Sistem
-Pastikan lingkungan lokal memiliki:
-* **Node.js**: versi 20 LTS atau lebih baru (`node -v`)
-* **pnpm**: versi 9.x (`pnpm -v`)
-* **Git**: (`git -v`)
-* **Database PostgreSQL**: Supabase, Neon, atau Docker container lokal
+1. **Install dependencies**
 
-### 2. Instalasi Dependensi
-```bash
-git clone git@github.com-stackplustudio:stackplustudio/stackplustudio-core.git
-cd stackplus-core
-pnpm install
-```
-
-### 3. Konfigurasi Environment Variables
-Salin template environment di root folder:
-```bash
-cp .env.example .env
-```
-Sesuaikan nilainya:
-```env
-# Database PostgreSQL
-DATABASE_URL="postgresql://postgres:password@localhost:5432/maincore_db?schema=public"
-DIRECT_URL="postgresql://postgres:password@localhost:5432/maincore_db?schema=public"
-
-# Keamanan JWT (Ganti dengan string acak minimal 32 karakter)
-JWT_SECRET="ganti_dengan_jwt_secret_rahasia_minimal_32_karakter!"
-JWT_REFRESH_SECRET="ganti_dengan_refresh_secret_rahasia_minimal_32_karakter!"
-JWT_EXPIRES_IN="1h"
-JWT_REFRESH_EXPIRES_IN="7d"
-
-# Port & URL
-PORT=3001
-FRONTEND_URL="http://localhost:3000"
-NEXT_PUBLIC_API_URL="http://localhost:3001"
-```
-
-### 4. Setup Database & Seeding
-```bash
-# Generate client dan sinkronkan schema
-pnpm db:generate
-pnpm db:push
-
-# Jalankan seeder akun awal
-pnpm --filter @cahyodev/database prisma db seed
-```
-
-Akun default hasil seeding (sesuai `packages/database/prisma/seed.ts`):
-* **Admin Default**: `admin@stackplus.studio` / `password123` (Nama: `Budi Cahyono`, Role: `ADMIN`)
-*(Password telah di-hash otomatis menggunakan bcrypt salt rounds 10)*
-
-### 5. Jalankan Development Server
-```bash
-pnpm dev
-```
-Akses di browser:
-* **Frontend Web**: `http://localhost:3000`
-* **Backend API**: `http://localhost:3001`
-* **Health Check Probe**: `http://localhost:3001/health`
-
----
-
-# 🔐 Arsitektur Keamanan yang Diterapkan
-
-Sistem keamanan Maincore telah melalui audit komprehensif dan *hardening* berlapis:
-
-1. **Helmet HTTP Headers**: Menyematkan header keamanan browser (CSP, HSTS, X-Content-Type-Options, X-Frame-Options).
-2. **Rate Limiting Terisolasi**: Dilindungi oleh `ThrottlerGuard` global (100 req/menit) dan proteksi khusus brute-force pada `POST /auth/login` (maksimal 5 req/menit).
-3. **Mass-Assignment Defense**: `ValidationPipe` disetel dengan `whitelist: true` dan `forbidNonWhitelisted: true` untuk menolak request dengan parameter tak dikenal.
-4. **IDOR & Authorization Control**: Pengguna ber-role `USER` hanya dapat membaca dan mengubah profil miliknya sendiri (`assertSelfOrAdmin`), sedangkan operasi massal/manajemen role dikunci khusus untuk `@Roles('ADMIN')`.
-5. **Safe Secret Management**: Semua kunci JWT divalidasi saat startup melalui `ConfigService.getOrThrow()` tanpa fallback hardcoded.
-6. **Hardened Docker Container**: Image backend berjalan menggunakan unprivileged user `USER node` dan dilengkapi pemeriksaan kesehatan berkala via `HEALTHCHECK`.
-7. **Test Isolation Guard**: Pengujian lokal dilindungi oleh `test-safety.guard.ts` yang membatalkan eksekusi jika `DATABASE_URL` terdeteksi mengarah ke database cloud produksi.
-
----
-
-# 🚀 SOP Pengembangan Fitur Baru
-
-Untuk menambahkan modul bisnis baru (misal: Courses, Products), **WAJIB** mengikuti alur kerja berikut:
-
-1. **Definisikan Skema Database**:
-   Tambahkan model baru di [`packages/database/prisma/schema.prisma`](./packages/database/prisma/schema.prisma), lalu jalankan `pnpm db:push` dan `pnpm db:generate`.
-2. **Generate Modul Backend**:
-   Masuk ke folder `apps/api` dan gunakan CLI NestJS:
    ```bash
-   cd apps/api
-   npx @nestjs/cli g resource <nama_modul>
+   pnpm install
    ```
-3. **Amankan Endpoint**:
-   Tambahkan `@UseGuards(JwtAuthGuard, RolesGuard)` pada controller dan terapkan `@Roles('ADMIN')` jika rute memerlukan hak akses khusus.
-4. **Bangun Tampilan Frontend**:
-   Gunakan Route Groups di `apps/web/src/app/(dashboard)/<nama_modul>/` sesuai visual identity di [`docs/ui.md`](./docs/ui.md). Selalu gunakan `import { api } from "@/lib/axios"` dan `import toast from 'react-hot-toast'`.
-5. **Validasi Quality Gates**:
-   Jalankan `pnpm typecheck`, `pnpm lint`, dan `pnpm test:cov` sebelum membuat commit atau Pull Request.
 
-Panduan detail tersedia di [**`docs/newproject.md`**](./docs/newproject.md).
+2. **Configure environment variables**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Set `DATABASE_URL`, `DIRECT_URL`, and two distinct random secrets (`JWT_SECRET` and `JWT_REFRESH_SECRET`, each at least 32 characters):
+
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+   ```
+
+3. **Generate Prisma Client and apply migrations**
+
+   ```bash
+   pnpm db:generate
+   pnpm db:migrate:deploy
+   ```
+
+4. **Seed an initial local admin (optional, non-production only)**
+
+   Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (minimum 12 characters) in `.env`, then run:
+
+   ```bash
+   pnpm db:seed
+   ```
+
+   For one-time production initialization, see [`docs/database-standards.md`](./docs/database-standards.md#6-bootstrap-admin-pertama) (`pnpm db:bootstrap-admin`).
+
+5. **Run development servers**
+
+   ```bash
+   pnpm dev
+   ```
+
+   - Web: `http://localhost:3000`
+   - Login: `http://localhost:3000/login`
+   - API: `http://localhost:3001`
+   - Health probe: `http://localhost:3001/health`
 
 ---
 
-# ❤️ Credits & Kontribusi
+## Workspace Commands
 
-Dikembangkan dan dipelihara secara resmi oleh **Stack Plus Studio Core Engineering Team**.
-Hak Cipta © 2026 Stack Plus Studio. Seluruh hak cipta dilindungi undang-undang.
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Start `apps/web` and `apps/api` in development mode |
+| `pnpm build` | Build production bundles for web and API |
+| `pnpm typecheck` | Run TypeScript type checks across workspaces |
+| `pnpm lint` | Run ESLint across workspaces |
+| `pnpm test` | Run Jest unit tests |
+| `pnpm test:cov` | Run unit tests with coverage gate (≥ 70%) |
+| `pnpm --filter api test:e2e` | Run API security E2E suite (mocked DB) |
+| `pnpm --filter web test:e2e` | Run Playwright browser smoke & auth tests |
+| `pnpm db:generate` | Generate Prisma Client |
+| `pnpm db:migrate` | Create and apply a development migration |
+| `pnpm db:migrate:deploy` | Apply committed migrations (CI/staging/production) |
+| `pnpm db:seed` | Run env-driven development seed |
+| `pnpm db:bootstrap-admin` | Run explicit one-time production admin bootstrap |
+| `pnpm perf:smoke` | Run k6 smoke test against local target |
+
+---
+
+## Security Highlights
+
+- **Fail-fast config validation**: Refuses startup if `DATABASE_URL`, `JWT_SECRET`, or `JWT_REFRESH_SECRET` are missing, too short (< 32 chars), identical, or contain placeholders in production.
+- **Session & refresh token rotation**: Short-lived access tokens (`15m` default) + SHA-256 hashed refresh tokens stored in PostgreSQL inside rotated `familyId` chains with reuse detection and immediate logout revocation.
+- **CSRF & cookies**: Refresh token stored in `HttpOnly`, `SameSite=Lax`, `path=/auth` cookie (`Secure` in production) with explicit `Origin` checks on cookie-authenticated endpoints.
+- **Authorization**: `JwtAuthGuard` verifies active user status and loads current `role` from PostgreSQL; `RolesGuard` and `assertSelfOrAdmin` enforce RBAC and IDOR defense.
+- **Rate limiting**: Global `ThrottlerGuard` (`100 req/min`) with strict overrides on `POST /auth/login` (`5 req/min`) and `POST /auth/refresh` (`20 req/min`).
+- **Database safety guard**: `test-safety.guard.ts` parses URLs strictly with exact hostname checks, prevents credential leakage, and supports Neon test databases only via explicit opt-in (`ALLOW_REMOTE_TEST_DB=true` + test database name).
+- **Blocking security CI**: Gitleaks, `pnpm audit --prod --audit-level=high`, and Trivy filesystem scans fail CI on findings without `continue-on-error`.
+
+---
+
+## License & Ownership
+
+Maintained by **StackPlus Studio Core Engineering Team**.

@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
@@ -8,6 +10,7 @@ import {
   ShieldCheck,
   Workflow,
 } from "lucide-react";
+import { BRAND_ASSETS } from "@/lib/brand-assets";
 
 const stack = [
   {
@@ -62,19 +65,18 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden bg-brand-background text-brand-ink-dark">
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
         <a
-          className="flex items-center gap-3 font-semibold tracking-tight"
+          className="flex items-center"
           href="#top"
-          aria-label="StackPlus Core, kembali ke atas"
+          aria-label="StackPlus Studio, kembali ke atas"
         >
-          <span className="grid size-10 place-items-center rounded-xl bg-brand-primary text-lg font-black text-white">
-            +
-          </span>
-          <span>
-            STACKPLUS
-            <span className="ml-2 text-xs font-medium tracking-[0.18em] text-brand-ink">
-              CORE
-            </span>
-          </span>
+          <Image
+            src={BRAND_ASSETS.wordmarkBlue.src}
+            alt={BRAND_ASSETS.wordmarkBlue.alt}
+            width={160}
+            height={80}
+            priority
+            className="h-10 w-auto object-contain"
+          />
         </a>
         <nav aria-label="Navigasi utama" className="hidden items-center gap-8 text-sm md:flex">
           <a className="transition hover:text-brand-primary" href="#architecture">
@@ -87,12 +89,12 @@ export default function Home() {
             Mulai
           </a>
         </nav>
-        <a
+        <Link
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-brand-line bg-white px-5 text-sm font-semibold transition hover:border-brand-primary hover:text-brand-primary"
-          href="#getting-started"
+          href="/login"
         >
-          Mulai jelajahi <ArrowRight aria-hidden="true" size={16} />
-        </a>
+          Masuk <ArrowRight aria-hidden="true" size={16} />
+        </Link>
       </header>
 
       <section
@@ -285,8 +287,17 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-6 py-7 text-xs text-brand-ink sm:flex-row sm:items-center sm:justify-between lg:px-10">
-        <p>Stack Plus Studio · Core Engine</p>
+      <footer className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-7 text-xs text-brand-ink sm:flex-row sm:items-center sm:justify-between lg:px-10">
+        <div className="flex items-center gap-3">
+          <Image
+            src={BRAND_ASSETS.wordmarkBlue.src}
+            alt={BRAND_ASSETS.wordmarkBlue.alt}
+            width={120}
+            height={60}
+            className="h-7 w-auto object-contain"
+          />
+          <span>StackPlus Web Core</span>
+        </div>
         <p>Next.js · NestJS · Prisma · PostgreSQL</p>
       </footer>
     </main>

@@ -36,7 +36,7 @@ Endpoint `GET /health` menyediakan status kesiapan server (readiness probe):
   }
 }
 ```
-Jika status database `"down"`, endpoint akan mengembalikan HTTP 503 Service Unavailable, sehingga sistem load balancer / Docker auto-restart dapat mendeteksi kegagalan secara langsung.
+Jika status database `"disconnected"`, endpoint akan mengembalikan HTTP 503 Service Unavailable, sehingga sistem load balancer / process manager dapat mendeteksi kegagalan secara langsung.
 
 ---
 

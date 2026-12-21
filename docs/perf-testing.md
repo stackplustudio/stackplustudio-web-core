@@ -65,7 +65,7 @@ spesifikasi mesin):
 
 | Skenario | p(95)    | p(99)     | error rate | Runtime        | Mesin          |
 | -------- | -------- | --------- | ---------- | -------------- | -------------- |
-| load     | 271ms    | 485ms     | 0.02%      | 2026-10-22     | local Docker, Apple M1 |
+| load     | 271ms    | 485ms     | 0.02%      | 2026-10-22     | local PostgreSQL, Apple M1 |
 
 ## 6. Regresi performa (CI gate)
 

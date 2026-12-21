@@ -36,6 +36,6 @@ Pastikan seluruh task selesai dengan status hijau (exit code 0).
 2. Vercel otomatis men-deploy frontend, dan Railway otomatis men-deploy backend.
 3. Jika ada perubahan skema Prisma, jalankan migrasi database produksi:
    ```bash
-   pnpm --filter @cahyodev/database exec prisma migrate deploy
+   pnpm --filter @stackplus/database exec prisma migrate deploy
    ```
 4. Buka URL frontend dan backend `/health` untuk memastikan aplikasi live tanpa kendala.

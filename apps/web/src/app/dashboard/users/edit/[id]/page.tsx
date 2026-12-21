@@ -58,7 +58,20 @@ export default function EditUserPage() {
     setLoading(true);
 
     try {
-      await api.patch(`/users/${userId}`, formData);
+      const payload: {
+        name: string;
+        email: string;
+        role: string;
+        password?: string;
+      } = {
+        name: formData.name,
+        email: formData.email,
+        role: formData.role,
+      };
+      if (formData.password.trim().length > 0) {
+        payload.password = formData.password;
+      }
+      await api.patch(`/users/${userId}/admin`, payload);
       toast.success("Berhasil memperbarui data!");
       router.push("/dashboard/users");
     } catch (error: unknown) {

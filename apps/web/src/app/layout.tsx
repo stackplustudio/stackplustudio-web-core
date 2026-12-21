@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "react-hot-toast"; // TAMBAHKAN IMPORT INI
+import { Toaster } from "react-hot-toast";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Stack Plus Studio",
-  description: "Core Engine V1.0",
+  title: "StackPlus Web Core",
+  description: "StackPlus Studio reusable full-stack web application foundation",
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         {children}
-        <Toaster position="top-center" reverseOrder={false} /> {/* TAMBAHKAN INI */}
+        <Toaster position="top-center" reverseOrder={false} />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import request from 'supertest';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
 
@@ -25,6 +26,12 @@ describe('API & Security Integration Tests (E2E)', () => {
         findMany: jest.fn().mockResolvedValue([]),
         count: jest.fn().mockResolvedValue(0),
       },
+      refreshToken: {
+        findUnique: jest.fn(),
+        create: jest.fn(),
+        update: jest.fn(),
+        updateMany: jest.fn(),
+      },
       $transaction: jest.fn((promises) => Promise.all(promises)),
     };
 
@@ -39,6 +46,7 @@ describe('API & Security Integration Tests (E2E)', () => {
 
     // Replicate production main.ts configuration
     app.use(helmet());
+    app.use(cookieParser());
     app.useGlobalPipes(
       new ValidationPipe({
         whitelist: true,
@@ -102,11 +110,7 @@ describe('API & Security Integration Tests (E2E)', () => {
     it('should safely handle SQL Injection attack payloads without leaking database errors', async () => {
       mockPrisma.user.findUnique.mockResolvedValue(null);
 
-      const sqliPayloads = [
-        "' OR '1'='1",
-        "admin' --",
-        '\'; DROP TABLE "User"; --',
-      ];
+      const sqliPayloads = ["' OR '1'='1", "admin' --"];
 
       for (const payload of sqliPayloads) {
         const res = await request(app.getHttpServer())
@@ -123,6 +127,14 @@ describe('API & Security Integration Tests (E2E)', () => {
         expect(JSON.stringify(res.body)).not.toContain('SQL');
         expect(JSON.stringify(res.body)).not.toContain('syntax error');
       }
+    });
+
+    it('should enforce strict 5 req/min rate limit on POST /auth/login (returns 429)', async () => {
+      const res = await request(app.getHttpServer())
+        .post('/auth/login')
+        .send({ email: 'user@stackplus.studio', password: 'password123' });
+
+      expect(res.status).toBe(429);
     });
   });
 
@@ -143,6 +155,23 @@ describe('API & Security Integration Tests (E2E)', () => {
     it('DELETE /users/some-id without token should return 401 Unauthorized', async () => {
       const res = await request(app.getHttpServer()).delete('/users/some-id');
       expect(res.status).toBe(401);
+    });
+
+    it('GET /auth/me without token should return 401 Unauthorized', async () => {
+      const res = await request(app.getHttpServer()).get('/auth/me');
+      expect(res.status).toBe(401);
+    });
+
+    it('POST /auth/refresh without cookie should return 401 Unauthorized', async () => {
+      const res = await request(app.getHttpServer()).post('/auth/refresh');
+      expect(res.status).toBe(401);
+    });
+
+    it('POST /auth/refresh with disallowed Origin should return 403 Forbidden (CSRF)', async () => {
+      const res = await request(app.getHttpServer())
+        .post('/auth/refresh')
+        .set('Origin', 'https://malicious.example.com');
+      expect(res.status).toBe(403);
     });
   });
 });

@@ -1,63 +1,53 @@
-# CI/CD Quality Gates — Maincore
+# CI/CD Quality Gates — StackPlus Web Core
 
-> **Status Pipeline**: Production Active · **Terakhir Diperbarui**: 16 November 2026
+Two native GitHub Actions workflows enforce quality and security without Docker:
 
-Dua workflow GitHub Actions menjaga kualitas & keamanan Maincore.
+- `.github/workflows/ci.yml`
+- `.github/workflows/security.yml`
 
-## 1. `ci.yml` — Quality Gate (lint, test, build)
+---
 
-Dipicu setiap `push` & `pull_request` ke `main`.
+## 1. `ci.yml` — Quality Gate
 
-Job `quality-gate` (urutan fail-fast):
+Triggered on `push` to `main`, `chore/*`, `feat/*`, `fix/*`, and on `pull_request` to `main`.
 
-1. `pnpm install --frozen-lockfile` — lockfile harus konsisten.
-2. `pnpm db:generate` — Prisma Client generate bersih.
-3. `pnpm typecheck` — TypeScript di semua workspace.
-4. `pnpm lint` — ESLint di semua workspace.
-5. `pnpm test:cov` — unit + regression test + coverage ≥ threshold.
-6. `pnpm test:e2e` — integration test NestJS + Api security suite
-   (tak didukung DB Supabase lokal; pakai guard yang sama dengan lokal).
-7. `pnpm build` — production build NestJS & Next.js.
+Job `quality-gate` (minimal `permissions: contents: read`, Node.js 20, pnpm 9):
 
-Job `docker-validate`: build image `apps/api/Dockerfile` (tanpa push)
-untuk mengorek error Docker/regression runtime lebih awal.
+1. `pnpm install --frozen-lockfile`
+2. `pnpm db:generate`
+3. `pnpm typecheck`
+4. `pnpm lint`
+5. `pnpm test:cov` (unit & security regression tests, coverage ≥ 70%)
+6. `pnpm --filter api test:e2e` (API security E2E suite, mocked DB)
+7. Optional: `prisma migrate deploy` against a dedicated test PostgreSQL database **only** when repository secret `TEST_DATABASE_URL` is configured (never a production database)
+8. `pnpm build` (production builds for `apps/web` and `apps/api`)
 
-## 2. `security.yml` — Security Scan (mingguan + tiap PR ke main)
+---
 
-| Job                  | Alat              | Yang diperiksa                                        |
-| -------------------- | ----------------- | ----------------------------------------------------- |
-| `secret-scan`        | Gitleaks          | Kebocoran kredensial (API key, password, token)       |
-| `dependency-audit`   | `pnpm audit`      | CVE dependency prod (level `high` & di atasnya)       |
-| `dependency-scan`    | Trivy (fs scan)   | Vulnerability + secret + config mistake semua paket    |
-| `container-scan`     | Trivy (image scan)| Vulnerability di image Docker `apps/api/Dockerfile`   |
+## 2. `security.yml` — Blocking Security Scans
 
-Laporan scan muncul di tab **Security → Code scanning** GitHub.
+Triggered on `push` to `main`, `pull_request` to `main`, and weekly schedule (`0 0 * * 0` UTC).
 
-## Menjalankan gates yang sama secara lokal
+All three jobs are **blocking** (no `continue-on-error`):
 
-```powershell
-pnpm lint; pnpm typecheck; pnpm test:cov; pnpm test:e2e; pnpm build
+| Job | Tool | Scope |
+|---|---|---|
+| `secret-scan` | Gitleaks (`.gitleaks.toml`) | Detects committed secrets across Git history |
+| `dependency-audit` | `pnpm audit --prod --audit-level=high` | High/critical vulnerabilities in production dependencies |
+| `filesystem-scan` | Trivy (`fs`, `vuln,secret,config`) | High/critical vulnerabilities, secrets, and misconfigurations |
+
+---
+
+## 3. Running Equivalent Checks Locally
+
+```bash
+pnpm install --frozen-lockfile
+pnpm db:generate
+pnpm typecheck
+pnpm lint
+pnpm test:cov
+pnpm --filter api test:e2e
+pnpm build
 ```
 
-(Gate `secret-scan` & `dependency-audit` otomatis jalan di GitHub Actions;
-belum ada runner lokal — lihat `docs/security-scanning.md` bila dibutuhkan.)
-
-## Gagal gate: apa artinya, apa yang dilakukan
-
-| Gate gagal         | Penyebab umum                              | Aksi                                                  |
-| ------------------ | ------------------------------------------ | ----------------------------------------------------- |
-| `pnpm install`     | `pnpm-lock.yaml` tidak sinkron             | `pnpm install` lokal, commit lockfile yang diupdate    |
-| `typecheck`        | type error baru                            | perbaiki dari output TS, jangan `as any` sembarangan   |
-| `lint`             | aturan format/eslint                       | `pnpm --filter api format` atau perbaiki manual        |
-| `test:cov`         | unit test gagal / coverage < threshold     | lihat output, tambah test sebelum naikkan threshold    |
-| `test:e2e`         | guard `[TestSafetyGuard]` / DB tidak jalan | cek `docs/testing-runbook.md` bagian integration       |
-| `docker-validate`  | Dockerfile rusak                           | test `docker build -f apps/api/Dockerfile .` lokal     |
-| `secret-scan`      | kredensial nyasar ke repo                  | **segera rotasi** kredensial, lalu bersihkan history   |
-
-## Rules untuk menambah gate baru
-
-- Gate wajib: harus punya alasan jelas + cara memperbaikinya, dokumentasikan
-  di file ini.
-- Gate opsional (misal `soak`/`stress`-scale perf test) jangan dibuat
-  blocking PR — pisahkan ke job `schedule` atau workflow yang di-trigger
-  manual, supaya developer tidak terganggu.
+Docker is not required for local or CI verification.

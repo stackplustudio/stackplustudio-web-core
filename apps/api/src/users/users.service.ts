@@ -13,6 +13,7 @@ const USER_SELECT = {
   email: true,
   name: true,
   role: true,
+  isActive: true,
   createdAt: true,
 } as const;
 

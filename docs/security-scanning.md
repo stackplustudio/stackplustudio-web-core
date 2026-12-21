@@ -1,68 +1,45 @@
-# Security Scanning — Maincore
+# Security Scanning — StackPlus Web Core
 
-> **Status Guide**: Active Security Tooling · **Terakhir Diperbarui**: 16 November 2026
+Automated security scanning runs natively in `.github/workflows/security.yml` without Docker.
 
-Seluruh tooling keamanan Maincore (config + cara baca laporannya).
+---
 
-## 1. Apa yang dijalankan otomatis
+## 1. Automated Blocking Scanners
 
-| Layer              | Alat              | Trigger                    |
-| ------------------ | ----------------- | -------------------------- |
-| Secret detection   | Gitleaks          | PR/push + schedule mingguan|
-| Dependency CVE     | `pnpm audit`      | PR/push + schedule mingguan|
-| Vulnerability & misconfig (fs) | Trivy | PR/push + schedule mingguan|
-| Docker image CVE   | Trivy             | PR/push + schedule mingguan|
+| Layer | Tool | Blocking | Trigger |
+|---|---|---|---|
+| Secret detection | Gitleaks | Yes | Push/PR to `main`, weekly schedule |
+| Production dependency CVEs | `pnpm audit --prod --audit-level=high` | Yes | Push/PR to `main`, weekly schedule |
+| Filesystem vuln, secret & config scan | Trivy (`scan-type: fs`) | Yes | Push/PR to `main`, weekly schedule |
 
-Semua workflow ada di `.github/workflows/security.yml`,
-hasilnya muncul di tab **Security → Code scanning**.
+None of these jobs use `continue-on-error`. Any high/critical finding or leaked secret fails the workflow.
 
-## 2. Menjalankan scan lokal (opsional)
+---
 
-### Gitleaks
+## 2. Configuration
 
-```powershell
-# butuh binary: winget install gitleaks  (atau brew install gitleaks)
-gitleaks git --verbose .
-# scan history lengkap
-gitleaks git --full-history --verbose .
+- **`.gitleaks.toml`** (single canonical file at repo root): extends Gitleaks defaults and allowlists only `.env.example` and `.gitleaks.toml` itself. Do not add blanket allowlists for source, test, or documentation directories.
+- **`.trivyignore`**: document any justified temporary exception with finding ID, reason, risk, owner, review date, and remediation plan.
+
+---
+
+## 3. Running Scans Locally (Optional)
+
+```bash
+# Gitleaks
+gitleaks git --config .gitleaks.toml --verbose .
+
+# pnpm dependency audit
+pnpm audit --prod --audit-level=high
+
+# Trivy filesystem scan
+trivy fs --scanners vuln,secret,config --severity HIGH,CRITICAL --exit-code 1 .
 ```
 
-Config allowlist real credentials: `gitleaks.toml` (repo root).
-Menolerensi `.env.example`, `README.md`, pemisah `----`
-(placeholder), **bukan** file `.env` asli.
+---
 
-### Trivy
+## 4. Handling Findings
 
-```powershell
-# butuh binary: winget install aquasecurity.trivy
-trivy fs --scanners vuln,secret,config --severity HIGH,CRITICAL .
-# Docker image
-docker build -t stackplus-api:local -f apps/api/Dockerfile .
-trivy image --severity HIGH,CRITICAL stackplus-api:local
-```
-
-## 3. Menangani temuan
-
-| Temuan                     | Aksi                                                     |
-| -------------------------- | -------------------------------------------------------- |
-| Kredensial terdeteksi      | **Rotasi kredensial**, hapus dari repo (jangan hanya mask); update `.gitignore` |
-| CVE dependensi prod        | `pnpm update --latest <pkg>` bila fix tersedia, cek kembali security.yml |
-| CVE Trivy (fs)             | patch dependency (`pnpm update`), cek advisories         |
-| CVE Trivy (image)          | upgrade base image `Dockerfile` ke tag yang lebih baru    |
-| Misconfig Trivy            | perbaiki config Dockerfile/infra sesuai rekomendasi scan  |
-
-Maincore minimum: tidak ada kredensial nyata di repo. Level severitas
-`HIGH` dan `CRITICAL` untuk dependency/image disarankan segera dibereskan
-agar tidak jadi debt.
-
-## 4. Menambah tool scanning baru
-
-Kalau mau menambah (misal Snyk, Semgrep, CodeQL):
-
-1. Cek dulu apakah tool yang sudah ada (Gitleaks + Trivy + `pnpm audit`)
-   tidak sudah mencakup kebutuhan yang sama — hindari duplikasi.
-2. Dokumentasikan alasan penambahan (temuan yang tidak tercover) di file ini.
-3. Tambah job baru di `security.yml`, dengan trigger manual/schedule
-   (**jangan** blocking PR kalau tool false positive-nya banyak).
-4. Kalau tool butuh API key (contoh Snyk), simpan via GitHub Secrets,
-   jangan pernah commit token-nya.
+- **Leaked secret**: Rotate the credential immediately, remove it from repository history, and verify it is no longer valid.
+- **High/critical dependency CVE**: Upgrade to a patched compatible release, re-run all quality gates, and verify the scan passes.
+- **Misconfiguration**: Fix the underlying configuration file rather than suppressing the scanner.

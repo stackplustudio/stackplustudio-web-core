@@ -1,24 +1,15 @@
-# Gitleaks configuration — Maincore
+# Gitleaks configuration — StackPlus Web Core
 #
-# Extends gitleaks' default ruleset and adds an allowlist for files that
-# contain *placeholders*, not real credentials.
-# Real secrets anywhere else in the repo will fail the CI gate.
+# Extends gitleaks' default ruleset with a minimal allowlist limited to
+# documented placeholder templates. Real secrets anywhere else in the
+# repository fail the CI security gate.
 
 [extend]
 useDefault = true
 
 [allowlist]
-description = "Files containing documented placeholders/example values only"
+description = "Placeholder template files only"
 paths = [
-  '''\.env\.example$''',
-  '''\.gitleaks\.toml$''',
-  '''gitleaks\.toml$''',
-  '''handover\.md$''',
-  '''README\.md$''',
-  '''docs/.*\.md$''',
-  '''perf/.*''',
-  '''PERF-TESTING\.md$''',
-  '''\.github/workflows/.*\.ya?ml$''',
-  '''.*\.spec\.ts$''',
-  '''.*\.e2e-spec\.ts$''',
+  '''^\.env\.example$''',
+  '''^\.gitleaks\.toml$''',
 ]
