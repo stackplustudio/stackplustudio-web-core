@@ -56,11 +56,19 @@ jobs:
         run: pnpm --filter api test:e2e
 
       - name: Apply migrations to dedicated test database (optional)
-        if: ${{ secrets.TEST_DATABASE_URL != '' }}
         env:
-          DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
-          DIRECT_URL: ${{ secrets.TEST_DATABASE_DIRECT_URL || secrets.TEST_DATABASE_URL }}
-        run: pnpm --filter @stackplus/database exec prisma migrate deploy
+          TEST_DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
+          TEST_DATABASE_DIRECT_URL: ${{ secrets.TEST_DATABASE_DIRECT_URL || secrets.TEST_DATABASE_URL }}
+        run: |
+          if [ -z "$TEST_DATABASE_URL" ]; then
+            echo "Dedicated test database is not configured. Skipping migrations."
+            exit 0
+          fi
+
+          export DATABASE_URL="$TEST_DATABASE_URL"
+          export DIRECT_URL="$TEST_DATABASE_DIRECT_URL"
+
+          pnpm --filter @stackplus/database exec prisma migrate deploy
 
       - name: Production Build
         run: pnpm build
